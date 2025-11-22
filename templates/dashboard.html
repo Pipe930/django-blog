@@ -1,0 +1,73 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row g-3">
+
+    <!-- Card 1 -->
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Total Posts</h5>
+                <h3>40</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Comentarios</h5>
+                <h3>500</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Usuarios</h5>
+                <h3>100</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Visitas este mes</h5>
+                <h3>12.4k</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Últimos posts -->
+<div class="card shadow-sm mt-4">
+    <div class="card-body">
+        <h4>Últimos Posts</h4>
+        <table class="table table-hover mt-3">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

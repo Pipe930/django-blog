@@ -1,0 +1,102 @@
+{% extends 'base_dashboard.html' %}
+
+{% block css %}
+<style>
+    .container-form{
+        padding-top: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="container-form">
+
+    <div class="d-flex align-items-center mb-4">
+        <h2>Crear Usuario</h2>
+        <a href="{% url 'list_users' %}" class="btn btn-warning ms-auto">
+            Volver
+        </a>
+    </div>
+
+    <form method="post" class="needs-validation" novalidate>
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="id_username" class="form-label">Nombre Usuario</label>
+            <input 
+            type="text" 
+            name="{{ form.username.name }}" 
+            id="id_username" 
+            class="form-control {% if form.username.errors %} is-invalid {% endif %}"
+            required
+            >
+            {% if form.username.errors %}
+            <div class="invalid-feedback">
+                {{ form.username.errors.as_text|slice:":-1"|cut:"* " }}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_email" class="form-label">Correo (opcional)</label>
+            <input 
+            type="email" 
+            name="{{ form.email.name }}" 
+            id="id_email" 
+            class="form-control {% if form.email.errors %} is-invalid {% endif %}"
+            placeholder="ejemplo@gmail.com"
+            required
+            >
+            {% if form.email.errors %}
+            <div class="invalid-feedback">
+                {{ form.email.errors.as_text|slice:":-1"|cut:"* " }}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_password" class="form-label">Contraseña</label>
+            <input 
+            type="password" 
+            name="{{ form.password.name }}" 
+            id="id_password" 
+            class="form-control {% if form.password.errors %} is-invalid {% endif %}"
+            required
+            >
+            {% if form.password.errors %}
+            <div class="invalid-feedback">
+                {{ form.password.errors.as_text|slice:":-1"|cut:"* " }}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_re_password" class="form-label">{{form.re_password.label}}</label>
+            <input 
+            type="password" 
+            name="{{ form.re_password.name }}" 
+            id="id_re_password" 
+            class="form-control {% if form.re_password.errors %} is-invalid {% endif %}"
+            required
+            >
+            {% if form.re_password.errors %}
+                <div class="invalid-feedback">
+                    {{ form.re_password.errors.as_text|slice:":-1"|cut:"* " }}
+                </div>
+            {% endif %}
+        </div>
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {% for error in form.non_field_errors %}
+                    {{ error }}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-success">Crear Usuario</button>
+    </form>
+</div>
+
+{% endblock %}
