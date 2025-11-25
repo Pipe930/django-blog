@@ -1,0 +1,66 @@
+{% extends 'auth/sign-in.html' %}
+
+{% block title %}
+4chan | Sign Up
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-body p-5">
+        <h3 class="card-title text-center">Registrarse</h3>
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {% for error in form.non_field_errors %}
+                    {{ error }}
+                {% endfor %}
+            </div>
+        {% endif %}
+        <form action="{% url 'register' %}" method="post" novalidate>
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="form_username" class="form-label">Usuario</label>
+                <input name="{{form.username.name}}" type="text" maxlength="60" class="form-control {% if form.username.errors %} is-invalid {% endif %}" id="form_username" required>
+                {% if form.username.errors %}
+                    <div class="invalid-feedback">
+                        {{ form.username.errors.as_text|slice:":-1"|cut:"* " }}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="mb-3">
+                <label for="form_email" class="form-label">Correo <small class=""><strong>(opcional, se puede cambiar más tarde)</strong></small></label>
+                <input name="{{form.email.name}}" type="email" maxlength="255" placeholder="example@gmail.com" class="form-control {% if form.email.errors %} is-invalid {% endif %}" id="form_email">
+                <div id="passwordHelpBlock" class="form-text">
+                    El correo es opcional, pero recomendado para recuperar tu cuenta en caso de olvidar tu contraseña.
+                </div>
+                {% if form.email.errors %}
+                    <div class="invalid-feedback">
+                        {{ form.email.errors.as_text|slice:":-1"|cut:"* " }}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="mb-3">
+                <label for="form_password" class="form-label">Contraseña</label>
+                <input name="{{form.password.name}}" type="password" maxlength="128" class="form-control {% if form.password.errors %} is-invalid {% endif %}" id="form_password" required>
+                {% if form.password.errors %}
+                    <div class="invalid-feedback">
+                        {{ form.password.errors.as_text|slice:":-1"|cut:"* " }}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="mb-3">
+                <label for="form_re_password" class="form-label">Confirmar Contraseña</label>
+                <input name="{{form.re_password.name}}" type="password" maxlength="128" class="form-control {% if form.re_password.errors %} is-invalid {% endif %}" id="form_re_password" required>
+                {% if form.re_password.errors %}
+                    <div class="invalid-feedback">
+                        {{ form.re_password.errors.as_text|slice:":-1"|cut:"* " }}
+                    </div>
+                {% endif %}
+            </div>
+            <button type="submit" class="btn btn-success w-100 mb-3">Registrarse</button>
+            <a class="link-primary card-text text-center mb-3" href="{% url 'login' %}">Ya tengo una cuenta</a>
+        </form>
+
+    </div>
+</div>
+{% endblock %}

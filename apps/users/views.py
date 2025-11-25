@@ -13,7 +13,6 @@ class ListUsersView(ListView):
     model = User
     template_name = "users/users_list.html"
     context_object_name = "list_users"
-    queryset = User.objects.all().order_by("create_at")
     paginate_by = 10
 
     def get_queryset(self):

@@ -5,6 +5,10 @@
     .container-form{
         padding-top: 20px;
     }
+
+    ul{
+        list-style: circle;
+    }
 </style>
 {% endblock %}
 
@@ -39,7 +43,7 @@
         </div>
 
         <div class="mb-3">
-            <label for="id_email" class="form-label">Correo (opcional)</label>
+            <label for="id_email" class="form-label">Correo <small><strong>(opcional)</strong></small></label>
             <input 
             type="email" 
             name="{{ form.email.name }}" 
@@ -64,8 +68,25 @@
             class="form-control {% if form.password.errors %} is-invalid {% endif %}"
             required
             >
-            <div id="passwordHelpBlock" class="form-text">
-                La contraseña tiene que tener entre 8-32 caracteres de largo, contener letras, numeros y caracteres especiales, no debe contener espacios o emojis.
+            <div class="form-text">
+                La contraseña debe cumplir con los siguientes requisitos:
+                <ul>
+                    <li>
+                        Tener entre 8-32 caracteres de largo
+                    </li>
+                    <li>
+                        Contener letras, números y caracteres especiales
+                    </li>
+                    <li>
+                        Contener letras mayúsculas y mínusculas
+                    </li>
+                    <li>
+                        No debe contener espacios o emojis
+                    </li>
+                    <li>
+                        No debe ser comunmente usada, totalmente númerica o que tenga información personal
+                    </li>
+                </ul>
             </div>
             {% if form.password.errors %}
             <div class="invalid-feedback">
