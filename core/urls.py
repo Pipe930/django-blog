@@ -8,5 +8,6 @@ adminUrls = [
 
 urlpatterns = [
     path("", TemplateView.as_view(template_name="index.html"), name="home"),
-    path("admin/", include(adminUrls))
+    path("admin/", include(adminUrls)),
+    path("auth/", include("apps.authusers.urls"))
 ]

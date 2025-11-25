@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'apps.users.apps.UsersConfig',
     'apps.common.apps.CommonConfig',
+    'apps.authusers.apps.AuthusersConfig',
     'sweetify',
 ]
 
@@ -143,5 +144,8 @@ STATICFILES_DIRS = [
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = 'users.User'
+
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'
 
 SWEETIFY_SWEETALERT_LIBRARY = 'sweetalert2'

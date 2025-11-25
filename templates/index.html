@@ -60,12 +60,24 @@
                     </div>
                 </form>
                 <div class="container__bottons mx-3">
-                    <button class="btn btn-primary">
-                        Iniciar Sesion
-                    </button>
-                    <button class="btn btn-outline-primary">
-                        Registrarse
-                    </button>
+                    {% if request.user.is_authenticated %}
+                        <div class="dropdown">
+                            <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa-solid fa-circle-user fa-2xl text-white"></i>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Perfil</a></li>
+                                <li><a href="{% url 'logout' %}" class="dropdown-item">Cerrar Sesión</a></li>
+                            </ul>
+                        </div>
+                    {% else %}
+                        <a class="btn btn-primary" href="{% url 'login' %}">
+                            Iniciar Sesion
+                        </a>
+                        <button class="btn btn-outline-primary">
+                            Registrarse
+                        </button>
+                    {% endif %}
                 </div>
             </div>
         </div>

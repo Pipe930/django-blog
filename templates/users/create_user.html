@@ -64,6 +64,9 @@
             class="form-control {% if form.password.errors %} is-invalid {% endif %}"
             required
             >
+            <div id="passwordHelpBlock" class="form-text">
+                La contraseña tiene que tener entre 8-32 caracteres de largo, contener letras, numeros y caracteres especiales, no debe contener espacios o emojis.
+            </div>
             {% if form.password.errors %}
             <div class="invalid-feedback">
                 {{ form.password.errors.as_text|slice:":-1"|cut:"* " }}

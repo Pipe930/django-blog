@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=7">
+    <link rel="shortcut icon" href="{% static 'imgs/4chan.png' %}" type="image/x-icon">
+    <link rel="stylesheet" href="{% static 'fonts/nunito_font.css' %}">
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://kit.fontawesome.com/61c7357f5f.js" crossorigin="anonymous"></script>
+    {% block css %}
+    <link rel="stylesheet" href="{% static 'css/sign-in.css' %}">
+    {% endblock %}
+
+    <title>4chan | Sign In</title>
+</head>
+<body>
+    <div class="container d-flex justify-content-center align-items-lg-center">
+
+        {% block content %}
+        <div class="card shadow-sm">
+            <div class="card-body p-5">
+                <h3 class="card-title text-center">Iniciar Sesión</h3>
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {% for error in form.non_field_errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                <form action="{% url 'login' %}" method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="form_username" class="form-label">Usuario</label>
+                        <input name="{{form.username.name}}" type="text" maxlength="60" class="form-control {% if form.username.errors %} is-invalid {% endif %}" id="form_username" required>
+                        {% if form.username.errors %}
+                            <div class="invalid-feedback">
+                                {{ form.username.errors.as_text|slice:":-1"|cut:"* " }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label for="form_password" class="form-label">Contraseña</label>
+                        <input name="{{form.password.name}}" type="password" maxlength="32" class="form-control {% if form.password.errors %} is-invalid {% endif %}" id="form_password" required>
+                        {% if form.password.errors %}
+                            <div class="invalid-feedback">
+                                {{ form.password.errors.as_text|slice:":-1"|cut:"* " }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <a class="link-primary card-text text-center mb-3" href="">¿Olvidaste tu contraseña?</a>
+                    <button type="submit" class="btn btn-success w-100 mb-2">Iniciar Sesión</button>
+                    <a href="" class="btn btn-outline-primary w-100">Registrarse</a>
+                </form>
+
+            </div>
+        </div>
+
+        {% endblock %}
+    </div>
+</body>
+</html>

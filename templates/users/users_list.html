@@ -35,7 +35,7 @@
       {% if list_users %}
         {% for user in list_users %}
           <tr>
-            <th scope="row">1</th>
+            <th scope="row">{{user.id}}</th>
             <td>{{user.username}}</td>
             <td>{{user.email}}</td>
             <td>{{user.create_at}}</td>

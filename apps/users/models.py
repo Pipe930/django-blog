@@ -18,6 +18,9 @@ class UserManager(SoftDeleteManager, BaseUserManager):
         user.save(using = self.db)
 
         return user
+    
+    def create_user(self, username, email, password=None, **extra_fields):
+        return self._create_user(username, email, password, **extra_fields)
 
 # User Model
 class User(AbstractBaseUser, BaseModel, SoftDeleteModel):

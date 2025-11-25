@@ -36,6 +36,8 @@ class CreateUserView(CreateView):
 
     def form_valid(self, form):
 
+        del form.cleaned_data["re_password"]
+        self.model.objects.create_user(**form.cleaned_data)
         sweetify.success(self.request, 'Usuario creado con exito!', persistent='Cerrar')
         return super().form_valid(form)
 
