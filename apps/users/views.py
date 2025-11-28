@@ -5,6 +5,7 @@ from django.urls import reverse_lazy
 from django.contrib.auth import get_user_model
 from .forms import CreateUserForm, UpdateUserForm
 from .models import User
+from django.utils import timezone
 import sweetify
 
 User = get_user_model()
@@ -16,7 +17,7 @@ class ListUsersView(ListView):
     paginate_by = 10
 
     def get_queryset(self):
-        queryset = User.objects.all().order_by("create_at")
+        queryset = User.objects.all().order_by("created_at")
         search = self.request.GET.get("search")
 
         if search:
@@ -38,7 +39,7 @@ class CreateUserView(CreateView):
         del form.cleaned_data["re_password"]
         self.model.objects.create_user(**form.cleaned_data)
         sweetify.success(self.request, 'Usuario creado con exito!', persistent='Cerrar')
-        return super().form_valid(form)
+        return HttpResponseRedirect(self.success_url)
 
 class UpdateUserView(UpdateView):
     model = User
@@ -59,4 +60,17 @@ class DeleteUserView(DeleteView):
 
         self.get_object().soft_delete()
         sweetify.success(request, 'Usuario eliminado con éxito!', persistent='Cerrar')
+        return HttpResponseRedirect(self.success_url)
+
+class BannedUserView(DeleteView):
+    model = User
+    success_url = reverse_lazy("list_users")
+
+    def post(self, request):
+
+        user = self.get_object()
+        user.status = User.StatusUserChoice.banned
+        user.banned_until = timezone.now() + timezone.timedelta(days=30)
+        user.save()
+        sweetify.success(request, 'Usuario baneado con éxito!', persistent='Cerrar')
         return HttpResponseRedirect(self.success_url)

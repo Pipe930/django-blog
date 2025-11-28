@@ -28,6 +28,7 @@ INSTALLED_APPS = [
     'apps.users.apps.UsersConfig',
     'apps.common.apps.CommonConfig',
     'apps.authusers.apps.AuthusersConfig',
+    'apps.posts.apps.PostsConfig',
     'sweetify',
 ]
 

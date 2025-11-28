@@ -18,7 +18,7 @@ class CreateUserForm(ModelForm):
         password = cleaned_data.get('password')
         re_password = cleaned_data.get('re_password')
 
-        if password and re_password and password != re_password:
+        if password != re_password:
             raise ValidationError("Las contraseñas no coinciden.")
         
         return cleaned_data

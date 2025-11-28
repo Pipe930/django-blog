@@ -18,7 +18,6 @@ class SignInView(FormView):
     def form_valid(self, form):
         username = form.cleaned_data["username"]
         password = form.cleaned_data["password"]
-
         user_valid = authenticate(username=username, password=password)
 
         if user_valid is None:
@@ -31,7 +30,7 @@ class SignInView(FormView):
 
         login(self.request, user_valid)
         sweetify.success(self.request, "Usuario autenticado con exito")
-        return super().form_valid(form)
+        return HttpResponseRedirect(self.success_url)
 
 class SignUpView(CreateView):
     model = User
@@ -43,7 +42,7 @@ class SignUpView(CreateView):
         del form.cleaned_data["re_password"]
         self.model.objects.create_user(**form.cleaned_data)
         sweetify.success(self.request, "Usuario registrado con exito")
-        return super().form_valid(form)
+        return HttpResponseRedirect(self.success_url)
 
 @method_decorator(login_required, name='dispatch')
 class LogoutView(RedirectView):
