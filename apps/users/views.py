@@ -17,7 +17,7 @@ class ListUsersView(ListView):
     paginate_by = 10
 
     def get_queryset(self):
-        queryset = User.objects.all().order_by("created_at")
+        queryset = User.objects.all().order_by("created_at").defer("password")
         search = self.request.GET.get("search")
 
         if search:

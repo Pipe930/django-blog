@@ -30,7 +30,8 @@ class Post(BaseModel, SoftDeleteModel):
     def __str__(self):
         return self.title
     
-    def save(self):
-        uuid = str(uuid4())[:16]
-        self.slug = slugify(f"{self.title}-{uuid}")
-        self.save()
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            uuid_str = str(uuid4())[:16]
+            self.slug = slugify(f"{self.title}-{uuid_str}")
+        super().save(*args, **kwargs)

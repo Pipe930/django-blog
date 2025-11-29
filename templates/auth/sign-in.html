@@ -22,7 +22,6 @@
 </head>
 <body>
     <div class="container d-flex justify-content-center align-items-lg-center">
-
         {% block content %}
             <div class="card shadow-sm">
                 <div class="card-body p-5">
@@ -34,22 +33,40 @@
                             {% endfor %}
                         </div>
                     {% endif %}
-                    <form action="{% url 'login' %}" method="post" novalidate>
+                    <form action="{% url 'login' %}" method="post" novalidate class="needs-validation">
                         {% csrf_token %}
                         <div class="mb-3">
                             <label for="form_username" class="form-label">Usuario</label>
-                            <input name="{{form.username.name}}" type="text" maxlength="60" class="form-control {% if form.username.errors %} is-invalid {% endif %}" id="form_username" required>
+                            
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <input name="{{form.username.name}}" type="text" maxlength="60"
+                                    class="form-control {% if form.username.errors %} is-invalid {% endif %}"
+                                    id="form_username" required>
+                            </div>
+
                             {% if form.username.errors %}
-                                <div class="invalid-feedback">
+                                <div class="invalid-feedback d-block">
                                     {{ form.username.errors.as_text|slice:":-1"|cut:"* " }}
                                 </div>
                             {% endif %}
                         </div>
                         <div class="mb-3">
                             <label for="form_password" class="form-label">Contraseña</label>
-                            <input name="{{form.password.name}}" type="password" maxlength="128" class="form-control {% if form.password.errors %} is-invalid {% endif %}" id="form_password" required>
+
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+                                <input name="{{form.password.name}}" type="password" maxlength="128"
+                                    class="form-control {% if form.password.errors %} is-invalid {% endif %}"
+                                    id="form_password" required>
+                            </div>
+
                             {% if form.password.errors %}
-                                <div class="invalid-feedback">
+                                <div class="invalid-feedback d-block">
                                     {{ form.password.errors.as_text|slice:":-1"|cut:"* " }}
                                 </div>
                             {% endif %}

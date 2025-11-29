@@ -1,0 +1,123 @@
+{% extends 'base_dashboard.html' %}
+
+{% block css %}
+<style>
+    .container-form{
+        padding-top: 20px;
+    }
+
+    .form-switch{
+        font-size: 18px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="container-form">
+
+    <div class="d-flex align-items-center mb-4">
+        <h2>Crear Publicación</h2>
+        <a href="{% url 'list_posts' %}" class="btn btn-warning ms-auto">
+            Volver
+        </a>
+    </div>
+
+    <form action="{% url 'create_post' %}" method="post" class="needs-validation" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="id_title" class="form-label">Titulo Publicación</label>
+            <input 
+            type="text" 
+            name="{{ form.title.name }}" 
+            id="id_title" 
+            class="form-control {% if form.title.errors %} is-invalid {% endif %}"
+            maxlength="255"
+            required
+            >
+            {% if form.title.errors %}
+            <div class="invalid-feedback">
+                {{ form.title.errors.as_text|slice:":-1"|cut:"* " }}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_subtitle" class="form-label">Subtitulo</label>
+            <input 
+            type="text" 
+            name="{{ form.subtitle.name }}" 
+            id="id_subtitle" 
+            class="form-control {% if form.subtitle.errors %} is-invalid {% endif %}"
+            maxlength="255"
+            required
+            >
+            {% if form.subtitle.errors %}
+                <div class="invalid-feedback">
+                    {{ form.subtitle.errors.as_text|slice:":-1"|cut:"* " }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_content" class="form-label">Contenido</label>
+            <textarea name="{{ form.content.name }}" id="id_content" cols="30" rows="5" class="form-control" required></textarea>
+            {% if form.content.errors %}
+                <div class="invalid-feedback">
+                    {{ form.content.errors.as_text|slice:":-1"|cut:"* " }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_thumbnail" class="form-label">Imagen</label>
+            <input type="file" name="{{ form.thumbnail.name }}" accept="image/*" id="id_thumbnail" class="form-control">
+            {% if form.thumbnail.errors %}
+                <div class="invalid-feedback">
+                    {{ form.thumbnail.errors.as_text|slice:":-1"|cut:"* " }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-check form-switch mb-3 d-inline-block">
+            <input class="form-check-input" type="checkbox" id="id_published" role="switch" name="{{form.published.name}}">
+            <label class="form-check-label" for="id_published">
+                Publico
+            </label>
+            {% if form.published.errors %}
+                <div class="invalid-feedback">
+                    {{ form.published.errors.as_text|slice:":-1"|cut:"* " }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_author" class="form-label">Autor</label>
+            <select 
+            class="form-select {% if form.author.errors %} is-invalid {% endif %}" 
+            name="{{ form.author.name }}"
+            id="id_author"
+            required
+            >
+                {% for user in form.fields.author.queryset %}
+                    <option value="{{ user.id }}">
+                        {{ user.username }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {% for error in form.non_field_errors %}
+                    {{ error }}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-success">Crear Publicación</button>
+    </form>
+</div>
+
+{% endblock %}

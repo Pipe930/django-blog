@@ -23,7 +23,7 @@
         </a>
     </div>
 
-    <form method="post" class="needs-validation" novalidate>
+    <form action="{% url 'create_user' %}" method="post" class="needs-validation" novalidate>
         {% csrf_token %}
 
         <div class="mb-3">

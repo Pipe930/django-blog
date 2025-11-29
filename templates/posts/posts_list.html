@@ -7,7 +7,7 @@
     <div class="d-flex justify-content-between align-items-center py-3">
         <h2>Lista Posts</h2>
 
-        <a href="{% url 'create_user' %}" class="btn btn-success">Crear Post</a>
+        <a href="{% url 'create_post' %}" class="btn btn-success">Crear Post</a>
     </div>
     <form method="get" class="mb-4 input-group align-items-center">
         <input type="search" name="search" class="form-control" placeholder="Buscar..." value="{{ request.GET.search }}">
@@ -33,7 +33,7 @@
             {% if list_posts %}
                 {% for post in list_posts %}
                 <tr>
-                    <th scope="row">{{post.id}}</th>
+                    <th scope="row">{{post.id_post}}</th>
                     <td>{{post.title}}</td>
                     <td>{{post.views}}</td>
                     <td>{{post.created_at}}</td>

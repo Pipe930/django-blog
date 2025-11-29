@@ -35,6 +35,11 @@
             Usuarios
         </a>
 
+        <a href="{% url 'list_posts' %}" class="{% if request.resolver_match.url_name == 'list_posts' %}active{% endif %}">
+            <i class="fa-solid fa-file-lines"></i>
+            Publicaciones
+        </a>
+
     </aside>
 
     <!-- Contenido principal -->

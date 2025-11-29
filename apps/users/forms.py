@@ -21,6 +21,9 @@ class CreateUserForm(ModelForm):
         if password != re_password:
             raise ValidationError("Las contraseñas no coinciden.")
         
+        if len(password) < 8:
+            raise ValidationError("La contraseña debe tener al menos 8 caracteres.")
+        
         return cleaned_data
 
 class UpdateUserForm(ModelForm):
