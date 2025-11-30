@@ -4,7 +4,7 @@ from django.urls import path, include
 from django.views.generic import TemplateView
 
 adminUrls = [
-    path("dashboard/", TemplateView.as_view(template_name="dashboard.html"), name="dashboard"),
+    path("dashboard", TemplateView.as_view(template_name="dashboard.html"), name="dashboard"),
     path("users/", include("apps.users.urls")),
     path("posts/", include("apps.posts.urls"))
 ]

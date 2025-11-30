@@ -56,7 +56,7 @@ class DeleteUserView(DeleteView):
     model = User
     success_url = reverse_lazy("list_users")
 
-    def post(self, request, *args, **kwargs):
+    def post(self, request, pk:int):
 
         self.get_object().soft_delete()
         sweetify.success(request, 'Usuario eliminado con éxito!', persistent='Cerrar')

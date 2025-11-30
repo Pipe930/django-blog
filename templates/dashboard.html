@@ -1,73 +1,114 @@
-{% extends 'base_dashboard.html' %}
+{% extends 'main.html' %}
+
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
 
 {% block title %}Dashboard{% endblock %}
 
 {% block content %}
 
-<h2 class="mb-4">Dashboard</h2>
+<!-- Sidebar -->
+<aside class="sidebar">
+    <h4 class="mb-4">Blog Admin</h4>
 
-<div class="row g-3">
+    <hr style="border-color: #374151;">
 
-    <!-- Card 1 -->
-    <div class="col-md-3">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h5>Total Posts</h5>
-                <h3>40</h3>
+    <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+        <i class="fa-solid fa-chart-simple"></i>
+        Dashboard
+    </a>
+
+    <a href="{% url 'list_users' %}" class="{% if request.resolver_match.url_name == 'list_users' %}active{% endif %}">
+        <i class="fa-solid fa-users"></i>
+        Usuarios
+    </a>
+
+    <a href="{% url 'list_posts' %}" class="{% if request.resolver_match.url_name == 'list_posts' %}active{% endif %}">
+        <i class="fa-solid fa-file-lines"></i>
+        Publicaciones
+    </a>
+
+</aside>
+
+<!-- Contenido principal -->
+<main class="main">
+    <header class="topbar d-flex justify-content-between align-items-center">
+        <input type="text" class="form-control w-50" placeholder="Buscar...">
+        <div>
+            <i class="fa-solid fa-circle-user fa-2xl"></i>
+        </div>
+    </header>
+
+    {% block content_main %}
+        <h2 class="mb-4">Dashboard</h2>
+
+        <div class="row g-3">
+
+            <!-- Card 1 -->
+            <div class="col-md-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5>Total Posts</h5>
+                        <h3>40</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5>Comentarios</h5>
+                        <h3>500</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5>Usuarios</h5>
+                        <h3>100</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-md-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5>Visitas este mes</h5>
+                        <h3>12.4k</h3>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- Card 2 -->
-    <div class="col-md-3">
-        <div class="card shadow-sm">
+        <!-- Últimos posts -->
+        <div class="card shadow-sm mt-4">
             <div class="card-body">
-                <h5>Comentarios</h5>
-                <h3>500</h3>
+                <h4>Últimos Posts</h4>
+                <table class="table table-hover mt-3">
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Autor</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    </tbody>
+                </table>
             </div>
         </div>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="col-md-3">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h5>Usuarios</h5>
-                <h3>100</h3>
-            </div>
-        </div>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="col-md-3">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h5>Visitas este mes</h5>
-                <h3>12.4k</h3>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Últimos posts -->
-<div class="card shadow-sm mt-4">
-    <div class="card-body">
-        <h4>Últimos Posts</h4>
-        <table class="table table-hover mt-3">
-            <thead>
-                <tr>
-                    <th>Título</th>
-                    <th>Autor</th>
-                    <th>Fecha</th>
-                    <th>Estado</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-            </tbody>
-        </table>
-    </div>
-</div>
+    {% endblock %}
+</main>
 
 {% endblock %}

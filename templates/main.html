@@ -1,0 +1,37 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=7">
+    <link rel="shortcut icon" href="{% static 'imgs/4chan.png' %}" type="image/x-icon">
+    <link rel="stylesheet" href="{% static 'fonts/nunito_font.css' %}">
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://kit.fontawesome.com/61c7357f5f.js" crossorigin="anonymous"></script>
+    {% block css %}
+    {% endblock %}
+
+    <title>
+        {% block title %}                    
+            Clon 4chan
+        {% endblock %}
+    </title>
+</head>
+<body>
+
+    {% block content %}
+    {% endblock %}
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.6.5/sweetalert2.all.min.js" crossorigin="anonymous"></script>
+    {% block js %}
+    {% endblock %}
+
+    {% load sweetify %}
+    {% sweetify %}
+</body>
+</html>

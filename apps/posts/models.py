@@ -25,7 +25,6 @@ class Post(BaseModel, SoftDeleteModel):
         db_table = 'post'
         verbose_name = 'Post'
         verbose_name_plural = 'Posts'
-        ordering = ['-created_at']
     
     def __str__(self):
         return self.title

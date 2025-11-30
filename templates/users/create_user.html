@@ -1,20 +1,8 @@
-{% extends 'base_dashboard.html' %}
+{% extends 'dashboard.html' %}
 
-{% block css %}
-<style>
-    .container-form{
-        padding-top: 20px;
-    }
+{% block content_main %}
 
-    ul{
-        list-style: circle;
-    }
-</style>
-{% endblock %}
-
-{% block content %}
-
-<div class="container-form">
+<div class="pt-3">
 
     <div class="d-flex align-items-center mb-4">
         <h2>Crear Usuario</h2>
@@ -69,22 +57,21 @@
             required
             >
             <div class="form-text">
-                La contraseña debe cumplir con los siguientes requisitos:
-                <ul>
+                <ul style="list-style: disc;" class="mt-3">
                     <li>
-                        Tener entre 8-32 caracteres de largo
+                        Debe tener mínimo 8 caracteres.
                     </li>
                     <li>
-                        Contener letras, números y caracteres especiales
+                        Debe contener letras, números y caracteres especiales.
                     </li>
                     <li>
-                        Contener letras mayúsculas y mínusculas
+                        Debe contener letras mayúsculas y mínusculas.
                     </li>
                     <li>
-                        No debe contener espacios o emojis
+                        No puede contener espacios o emojis.
                     </li>
                     <li>
-                        No debe ser comunmente usada, totalmente númerica o que tenga información personal
+                        No puede ser comunmente usada, totalmente númerica o que tenga información personal.
                     </li>
                 </ul>
             </div>

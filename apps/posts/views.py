@@ -1,5 +1,6 @@
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 from .models import Post
+from django.http import HttpResponseRedirect
 from django.db.models import Q
 from .forms import CreatePostForm
 from django.urls import reverse_lazy
@@ -32,3 +33,26 @@ class CreatePostView(CreateView):
     def form_valid(self, form):
         sweetify.success(self.request, 'Publicación creada con exito!', persistent='Cerrar')
         return super().form_valid(form)
+
+class UpdatePostView(UpdateView):
+
+    model = Post
+    form_class = CreatePostForm
+    template_name = "posts/update_post.html"
+    success_url = reverse_lazy("list_posts")
+
+    def form_valid(self, form):
+        sweetify.success(self.request, 'Publicación actualizada con exito!', persistent='Cerrar')
+        return super().form_valid(form)
+    
+class DeletePostView(DeleteView):
+
+    model = Post
+    template_name = "posts/confirm_delete_post.html"
+    success_url = reverse_lazy("list_posts")
+
+    def post(self, request, pk:int):
+
+        self.get_object().soft_delete()
+        sweetify.success(request, 'Publicación eliminada con exito!', persistent='Cerrar')
+        return HttpResponseRedirect(self.success_url)

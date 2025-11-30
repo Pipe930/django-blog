@@ -1,20 +1,8 @@
-{% extends 'base_dashboard.html' %}
+{% extends 'dashboard.html' %}
 
-{% block css %}
-<style>
-    .container-form{
-        padding-top: 20px;
-    }
+{% block content_main %}
 
-    .form-switch{
-        font-size: 18px;
-    }
-</style>
-{% endblock %}
-
-{% block content %}
-
-<div class="container-form">
+<div class="pt-3">
 
     <div class="d-flex align-items-center mb-4">
         <h2>Crear Publicación</h2>
@@ -80,7 +68,7 @@
             {% endif %}
         </div>
 
-        <div class="form-check form-switch mb-3 d-inline-block">
+        <div class="form-check form-switch mb-3 d-inline-block" style="font-size: 18px;">
             <input class="form-check-input" type="checkbox" id="id_published" role="switch" name="{{form.published.name}}">
             <label class="form-check-label" for="id_published">
                 Publico
