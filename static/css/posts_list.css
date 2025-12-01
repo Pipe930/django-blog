@@ -1,0 +1,75 @@
+/* Styles específicos para la página de lista de posts */
+.posts-page .board-title{
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #222;
+}
+
+.post-card{
+    border: 0;
+    overflow: hidden;
+    transition: transform .14s ease, box-shadow .14s ease;
+}
+.post-card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.post-thumb{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    min-height: 80px;
+}
+.post-thumb.placeholder{
+    background: linear-gradient(90deg, #f0f0f0, #e9e9e9);
+    min-height: 80px;
+}
+
+.post-card .card-body{
+    padding: 0.75rem 0.9rem;
+}
+
+.post-card .card-title a{
+    color: inherit;
+}
+
+.post-card .text-truncate{
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.tags{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.tag{
+    display: inline-block;
+    padding: 6px 10px;
+    background: #f3f4f6;
+    border-radius: 16px;
+    color: #333;
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+.tag:hover{
+    background: #e9eef8;
+}
+
+/* Sidebar sticky spacing for larger screens */
+@media(min-width:992px){
+    .sticky-top{
+        top: 6rem; /* below navbar */
+    }
+}
+
+/* Small screens: reduce gaps */
+@media(max-width:767px){
+    .post-card .card-body{ padding: .5rem; }
+    .post-thumb{ min-height: 60px; }
+}
+
+/* Small utility */
+.board-title{ letter-spacing: .4px; }

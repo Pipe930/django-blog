@@ -1,0 +1,149 @@
+{% extends 'main.html' %}
+
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/posts_list.css' %}">
+{% endblock %}
+
+{% block content %}
+
+{% include 'navbar.html' %}
+
+<div class="container my-4 posts-page">
+
+    <div class="board-title mb-3">/posts/ — Últimos posts</div>
+
+    <div class="row">
+        <div class="col-lg-8">
+
+            <form method="get" class="mb-3 d-flex gap-2 align-items-center">
+                <input type="search" name="search" class="form-control" placeholder="Buscar..."
+                    value="{{ request.GET.search }}">
+                <select name="sort" class="form-select w-auto">
+                    <option value="">Ordenar</option>
+                    <option value="new">Más recientes</option>
+                    <option value="top">Más vistos</option>
+                </select>
+                <button class="btn btn-primary" type="submit">Buscar</button>
+            </form>
+
+            <div class="row g-3">
+                {% for post in list_posts %}
+                <div class="col-md-6">
+                    <article class="card post-card h-100 shadow-sm">
+                        <div class="row g-0 h-100">
+                            <div class="col-4">
+                                {% if post.thumbnail %}
+                                <img src="http://localhost:8000/media/{{ post.thumbnail }}"
+                                    class="img-fluid rounded-start post-thumb" alt="{{ post.title }}">
+                                {% else %}
+                                <div class="post-thumb placeholder"></div>
+                                {% endif %}
+                            </div>
+                            <div class="col-8">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title mb-1">
+                                        <a href="{% url 'post_detail' post.slug %}"
+                                            class="stretched-link text-decoration-none text-dark">{{ post.title }}</a>
+                                    </h5>
+                                    <p class="card-text mb-2 text-truncate">{{ post.content|truncatechars:120 }}</p>
+                                    <div class="mt-auto d-flex flex-column align-items-baseline small text-muted">
+                                        <div>
+                                            <i class="fa-regular fa-clock"></i>
+                                            <span class="me-1">
+                                                {{ post.created_at |date:"Y/m/d" }}
+                                            </span>
+                                        </div>
+                                        <div class="mt-2">
+                                            <i class="fa-regular fa-eye"></i>
+                                            <span class="me-1">{{ post.views }}</span>
+                                            <i class="fa-regular fa-comments"></i>
+                                            {{ post.comments_count }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-info">No hay publicaciones para mostrar.</div>
+                </div>
+                {% endfor %}
+            </div>
+
+            {% if page_obj %}
+            <nav class="mt-4" aria-label="Paginación posts">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link"
+                            href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.search }}{% endif %}"><i
+                                class="fa-solid fa-angle-left"></i></a>
+                    </li>
+                    {% else %}
+                    <li class="page-item disabled">
+                        <span class="page-link">
+                            <i class="fa-solid fa-angle-left"></i>
+                        </span>
+                    </li>
+                    {% endif %}
+
+                    {% for num in paginator.page_range %}
+                    {% if num == page_obj.number %}
+                    <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                    {% else %}
+                    <li class="page-item">
+                        <a class="page-link"
+                            href="?page={{ num }}{% if request.GET.search %}&q={{ request.GET.search }}{% endif %}">{{
+                            num }}</a>
+                    </li>
+                    {% endif %}
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link"
+                            href="?page={{ page_obj.next_page_number }}{% if request.GET.search %}&q={{ request.GET.search }}{% endif %}">
+                            <i class="fa-solid fa-angle-right"></i>
+                        </a>
+                    </li>
+                    {% else %}
+                    <li class="page-item disabled"><span class="page-link"><i class="fa-solid fa-angle-right"></i></span></li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+
+        </div>
+
+        <aside class="col-lg-4">
+            <div class="card mb-3 p-3 sticky-top">
+                <h6 class="fw-bold">Categorías</h6>
+                <div class="list-group mb-3">
+                    <a href="?category=tecnologia" class="list-group-item list-group-item-action">Tecnología</a>
+                    <a href="?category=videojuegos" class="list-group-item list-group-item-action">Videojuegos</a>
+                    <a href="?category=fotografia" class="list-group-item list-group-item-action">Fotografía</a>
+                    <a href="?category=offtopic" class="list-group-item list-group-item-action">Off-topic</a>
+                </div>
+
+                <h6 class="fw-bold">Etiquetas</h6>
+                <div class="tags mb-2">
+                    <a href="?tag=python" class="tag">python</a>
+                    <a href="?tag=django" class="tag">django</a>
+                    <a href="?tag=fotografia" class="tag">fotografia</a>
+                </div>
+
+                <div class="mt-3">
+                    <a href="{% url 'create_post' %}" class="btn btn-success w-100">Crear nuevo post</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+
+{% endblock %}

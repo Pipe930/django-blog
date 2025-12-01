@@ -31,41 +31,38 @@
             </tr>
         </thead>
         <tbody>
-
-            {% if list_posts %}
-                {% for post in list_posts %}
-                <tr>
-                    <th scope="row">{{post.id_post}}</th>
-                    <td>{{post.title}}</td>
-                    <td>{{post.views}}</td>
-                    <td>{{post.created_at}}</td>
-                    <td class="text-center">
-                        {% if post.published %}
-                            <i class="fa-solid fa-circle-check text-success"></i>
-                        {% else %}
-                            <i class="fa-solid fa-circle-xmark text-danger"></i>
-                        {% endif %}
-                    </td>
-                    <td>
-                        {{post.author.username}}
-                    </td>
-                    <td>
-                    <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-user-id="{{ post.id_post }}" id="btnModalDelete">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
-                    <a class="btn btn-primary btn-sm" href="{% url 'update_post' post.id_post %}">
-                        <i class="fa-solid fa-pen-to-square"></i>
-                    </a>
-                    </td>
-                </tr>
-                {% endfor %}
-            {% else %}
-                <tr>
-                    <td colspan="7">
-                        <p class="text-center p-3">No tenemos publicaciones registradas</p>
-                    </td>
-                </tr>
-            {% endif %}
+            {% for post in list_posts %}
+            <tr>
+                <th scope="row">{{post.id_post}}</th>
+                <td>{{post.title}}</td>
+                <td>{{post.views}}</td>
+                <td>{{post.created_at}}</td>
+                <td class="text-center">
+                    {% if post.published %}
+                        <i class="fa-solid fa-circle-check text-success"></i>
+                    {% else %}
+                        <i class="fa-solid fa-circle-xmark text-danger"></i>
+                    {% endif %}
+                </td>
+                <td>
+                    {{post.author.username}}
+                </td>
+                <td>
+                <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-user-id="{{ post.id_post }}" id="btnModalDelete">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+                <a class="btn btn-primary btn-sm" href="{% url 'update_post' post.id_post %}">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">
+                    <p class="text-center p-3">No tenemos publicaciones registradas</p>
+                </td>
+            </tr>
+            {% endfor %}
         </tbody>
         <tfoot>
             <tr>
@@ -75,14 +72,14 @@
                             <li class="page-item">
                                 <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">
                                     <span aria-hidden="true">
-                                    <i class="fa-solid fa-chevron-left"></i>
+                                    <i class="fa-solid fa-angle-left"></i>
                                     </span>
                                 </a>
                             </li>
                         {% else %}
                             <li class="page-item disabled">
                                 <span aria-hidden="true" class="page-link">
-                                <i class="fa-solid fa-chevron-left"></i>
+                                <i class="fa-solid fa-angle-left"></i>
                                 </span>
                             </li>
                         {% endif %}
@@ -105,14 +102,14 @@
                             <li class="page-item">
                                 <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">
                                     <span aria-hidden="true">
-                                    <i class="fa-solid fa-chevron-right"></i>
+                                    <i class="fa-solid fa-angle-right"></i>
                                     </span>
                                 </a>
                             </li>
                         {% else %}
                             <li class="page-item disabled">
                                 <span aria-hidden="true" class="page-link">
-                                <i class="fa-solid fa-chevron-right"></i>
+                                <i class="fa-solid fa-angle-right"></i>
                                 </span>
                             </li>
                         {% endif %}

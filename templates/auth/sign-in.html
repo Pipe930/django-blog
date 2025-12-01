@@ -37,7 +37,6 @@
                         {% csrf_token %}
                         <div class="mb-3">
                             <label for="form_username" class="form-label">Usuario</label>
-                            
                             <div class="input-group">
                                 <span class="input-group-text">
                                     <i class="fa-solid fa-user"></i>
@@ -46,7 +45,6 @@
                                     class="form-control {% if form.username.errors %} is-invalid {% endif %}"
                                     id="form_username" required>
                             </div>
-
                             {% if form.username.errors %}
                                 <div class="invalid-feedback d-block">
                                     {{ form.username.errors.as_text|slice:":-1"|cut:"* " }}
@@ -55,7 +53,6 @@
                         </div>
                         <div class="mb-3">
                             <label for="form_password" class="form-label">Contraseña</label>
-
                             <div class="input-group">
                                 <span class="input-group-text">
                                     <i class="fa-solid fa-lock"></i>
@@ -64,7 +61,6 @@
                                     class="form-control {% if form.password.errors %} is-invalid {% endif %}"
                                     id="form_password" required>
                             </div>
-
                             {% if form.password.errors %}
                                 <div class="invalid-feedback d-block">
                                     {{ form.password.errors.as_text|slice:":-1"|cut:"* " }}
@@ -75,7 +71,6 @@
                         <a href="{% url 'register' %}" class="btn btn-outline-primary w-100 mb-3">Registrarse</a>
                         <a class="link-primary card-text text-center mb-3" href="">¿Olvidaste tu contraseña?</a>
                     </form>
-
                 </div>
             </div>
         {% endblock %}

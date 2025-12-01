@@ -1,0 +1,62 @@
+/* Estilos para la página de detalle de post */
+.post-detail-page .post-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: .5rem;
+}
+
+.post-meta {
+    color: #6b7280;
+}
+
+.post-hero img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    max-height: 520px;
+}
+
+.post-content {
+    margin-top: .75rem;
+    line-height: 1.7;
+}
+
+.tags {
+    margin-top: .5rem;
+}
+
+.tag {
+    display: inline-block;
+    margin-right: .4rem;
+    margin-bottom: .4rem;
+    padding: .35rem .6rem;
+    background: #f3f4f6;
+    border-radius: 999px;
+    font-size: .85rem;
+    text-decoration: none;
+    color: #111;
+}
+
+.comments-section .avatar-placeholder {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #e6e6e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #555;
+}
+
+.comment-body {
+    background: #fafafa;
+    padding: .6rem;
+    border-radius: .4rem;
+}
+
+@media(max-width:767px) {
+    .post-detail-page .post-title {
+        font-size: 1.4rem;
+    }
+}

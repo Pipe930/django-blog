@@ -20,7 +20,21 @@
             {% csrf_token %}
             <div class="mb-3">
                 <label for="form_username" class="form-label">Usuario</label>
-                <input name="{{form.username.name}}" type="text" maxlength="60" class="form-control {% if form.username.errors %} is-invalid {% endif %}" id="form_username" required>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa-solid fa-user"></i>
+                    </span>
+                    <input 
+                    name="{{form.username.name}}" 
+                    type="text" 
+                    maxlength="60"
+                    class="form-control {% if form.username.errors %} is-invalid {% endif %}"
+                    id="form_username" 
+                    required>
+                </div>
+                <div id="passwordHelpBlock" class="form-text">
+                    Maximo de 60 caracteres o menos, puede tener letras y números. No puede tener espacios ni caracteres especiales.
+                </div>
                 {% if form.username.errors %}
                     <div class="invalid-feedback">
                         {{ form.username.errors.as_text|slice:":-1"|cut:"* " }}
@@ -28,10 +42,15 @@
                 {% endif %}
             </div>
             <div class="mb-3">
-                <label for="form_email" class="form-label">Correo <small class=""><strong>(opcional, se puede cambiar más tarde)</strong></small></label>
-                <input name="{{form.email.name}}" type="email" maxlength="255" placeholder="example@gmail.com" class="form-control {% if form.email.errors %} is-invalid {% endif %}" id="form_email">
+                <label for="form_email" class="form-label">Correo <small><strong>(opcional)</strong></small></label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa-solid fa-envelope"></i>
+                    </span>
+                    <input name="{{form.email.name}}" type="email" maxlength="255" placeholder="example@gmail.com" class="form-control {% if form.email.errors %} is-invalid {% endif %}" id="form_email">
+                </div>
                 <div id="passwordHelpBlock" class="form-text">
-                    El correo es opcional, pero recomendado para recuperar tu cuenta en caso de olvidar tu contraseña.
+                    El correo es opcional, se puede cambiar más tarde, pero recomendado para recuperar tu cuenta en caso de olvidar tu contraseña.
                 </div>
                 {% if form.email.errors %}
                     <div class="invalid-feedback">
@@ -41,7 +60,12 @@
             </div>
             <div class="mb-3">
                 <label for="form_password" class="form-label">Contraseña</label>
-                <input name="{{form.password.name}}" type="password" maxlength="128" class="form-control {% if form.password.errors %} is-invalid {% endif %}" id="form_password" required>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa-solid fa-lock"></i>
+                    </span>
+                    <input name="{{form.password.name}}" type="password" maxlength="128" class="form-control {% if form.password.errors %} is-invalid {% endif %}" id="form_password" required>
+                </div>
                 {% if form.password.errors %}
                     <div class="invalid-feedback">
                         {{ form.password.errors.as_text|slice:":-1"|cut:"* " }}
@@ -50,7 +74,12 @@
             </div>
             <div class="mb-3">
                 <label for="form_re_password" class="form-label">Confirmar Contraseña</label>
-                <input name="{{form.re_password.name}}" type="password" maxlength="128" class="form-control {% if form.re_password.errors %} is-invalid {% endif %}" id="form_re_password" required>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa-solid fa-lock"></i>
+                    </span>
+                    <input name="{{form.re_password.name}}" type="password" maxlength="128" class="form-control {% if form.re_password.errors %} is-invalid {% endif %}" id="form_re_password" required>
+                </div>
                 {% if form.re_password.errors %}
                     <div class="invalid-feedback">
                         {{ form.re_password.errors.as_text|slice:":-1"|cut:"* " }}

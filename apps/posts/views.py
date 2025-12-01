@@ -1,4 +1,5 @@
-from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+from django.shortcuts import get_object_or_404
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
 from .models import Post
 from django.http import HttpResponseRedirect
 from django.db.models import Q
@@ -56,3 +57,28 @@ class DeletePostView(DeleteView):
         self.get_object().soft_delete()
         sweetify.success(request, 'Publicación eliminada con exito!', persistent='Cerrar')
         return HttpResponseRedirect(self.success_url)
+    
+class ListPostsPublicView(ListView):
+    model = Post
+    template_name = "pages/posts.html"
+    context_object_name = "list_posts"
+    paginate_by = 20
+
+    def get_queryset(self):
+        queryset = Post.objects.filter(published=True).order_by("-created_at")
+        search = self.request.GET.get("search")
+
+        if search:
+            queryset = queryset.filter(
+                Q(title__icontains=search) |
+                Q(content__icontains=search)
+            )
+
+        return queryset
+    
+class DetailPostPublicView(DetailView):
+
+    model = Post
+    template_name = "pages/post_detail.html"
+    context_object_name = "post"
+    slug_field = "slug"

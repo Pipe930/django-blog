@@ -1,4 +1,5 @@
 from django.contrib.auth import authenticate, login, logout, get_user_model
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.decorators import login_required
 from django.utils.decorators import method_decorator
 from django.http import HttpResponseRedirect
@@ -41,11 +42,10 @@ class SignUpView(CreateView):
     def form_valid(self, form):
         del form.cleaned_data["re_password"]
         self.model.objects.create_user(**form.cleaned_data)
-        sweetify.success(self.request, "Usuario registrado con exito")
+        sweetify.success(self.request, "Usuario registrado con exito", persistent='Cerrar')
         return HttpResponseRedirect(self.success_url)
 
-@method_decorator(login_required, name='dispatch')
-class LogoutView(RedirectView):
+class LogoutView(LoginRequiredMixin, RedirectView):
     url = reverse_lazy("home")
 
     def get(self, request):
