@@ -1,5 +1,11 @@
 {% extends 'dashboard.html' %}
 
+{% load static %}
+
+{% block css_dashboard %}
+<link rel="stylesheet" href="{% static 'css/create_post.css' %}">
+{% endblock %}
+
 {% block content_main %}
 
 <div class="pt-3">
@@ -50,7 +56,7 @@
 
         <div class="mb-3">
             <label for="id_content" class="form-label">Contenido</label>
-            <textarea name="{{ form.content.name }}" id="id_content" cols="30" rows="5" class="form-control" required></textarea>
+            <textarea name="{{ form.content.name }}" id="id_content" cols="30" rows="5" class="form-control"></textarea>
             {% if form.content.errors %}
                 <div class="invalid-feedback">
                     {{ form.content.errors.as_text|slice:":-1"|cut:"* " }}
@@ -88,12 +94,43 @@
             id="id_author"
             required
             >
+                <option value="" selected>----</option>
                 {% for user in form.fields.author.queryset %}
                     <option value="{{ user.id }}">
                         {{ user.username }}
                     </option>
                 {% endfor %}
             </select>
+            {% if form.author.errors %}
+                <div class="invalid-feedback">
+                    {{ form.author.errors.as_text|slice:":-1"|cut:"* " }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_category" class="form-label">Categoria</label>
+            <select 
+            class="form-select {% if form.category.errors %} is-invalid {% endif %}" 
+            name="{{ form.category.name }}"
+            id="id_category"
+            required
+            >
+                <option value="" selected>----</option>
+                {% for category in form.fields.category.queryset %}
+                    <option value="{{ category.id_category }}">
+                        {{ category.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold mt-3">Etiquetas</label>
+            <div id="selected-tags" class="d-flex flex-wrap gap-2 mb-2"></div>
+            <input type="text" id="tag-search" class="form-control" placeholder="Buscar etiquetas...">
+            <div id="tags-list" class="list-group mt-2 tag-list-container"></div>
+            <input type="hidden" name="tags" id="tags-selected-input">
         </div>
 
         {% if form.non_field_errors %}
@@ -103,9 +140,13 @@
                 {% endfor %}
             </div>
         {% endif %}
-
+            
+        <div id="list-tags-data" data-tags="{{ tags }}"></div>
         <button type="submit" class="btn btn-success">Crear Publicación</button>
     </form>
 </div>
+{% endblock %}
 
+{% block js %}
+<script src="{% static 'js/create_post.js' %}"></script>
 {% endblock %}

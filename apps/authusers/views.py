@@ -1,9 +1,7 @@
 from django.contrib.auth import authenticate, login, logout, get_user_model
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.contrib.auth.decorators import login_required
-from django.utils.decorators import method_decorator
 from django.http import HttpResponseRedirect
-from django.views.generic import FormView, RedirectView, CreateView
+from django.views.generic import FormView, RedirectView, CreateView, DetailView
 from apps.users.forms import CreateUserForm
 from .forms import AuthenticationForm
 from django.urls import reverse_lazy
@@ -54,3 +52,12 @@ class LogoutView(LoginRequiredMixin, RedirectView):
         
         logout(request)
         return HttpResponseRedirect(self.url)
+    
+class ProfileView(LoginRequiredMixin, DetailView):
+
+    model = User
+    template_name = "pages/profile.html"
+    context_object_name = "user_profile"
+
+    def get_object(self, queryset=None):
+        return self.request.user

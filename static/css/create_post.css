@@ -1,0 +1,23 @@
+.tag-list-container {
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.tag-item {
+    cursor: pointer;
+}
+
+.selected-tag {
+    background: #2e2e2e;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.selected-tag .remove-tag {
+    cursor: pointer;
+    font-weight: bold;
+}

@@ -1,11 +1,11 @@
-from django.shortcuts import get_object_or_404
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
-from .models import Post
+from .models import Post, Tag
 from django.http import HttpResponseRedirect
 from django.db.models import Q
 from .forms import CreatePostForm
 from django.urls import reverse_lazy
 import sweetify
+import json
 
 class ListPostsView(ListView):
     model = Post
@@ -31,9 +31,28 @@ class CreatePostView(CreateView):
     template_name = "posts/create_post.html"
     success_url = reverse_lazy("list_posts")
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        tags = list(Tag.objects.all().values_list('name', flat=True))
+        context['tags'] = json.dumps(tags)
+
+        return context
+    
     def form_valid(self, form):
+
+        new_post = form.save()
+
+        tags_json = self.request.POST.get("tags", "[]")
+        tags_list = json.loads(tags_json)
+
+        for tag_name in tags_list:
+            tag = Tag.objects.filter(name=tag_name).first()
+            if tag:
+                new_post.tags.add(tag)
+
         sweetify.success(self.request, 'Publicación creada con exito!', persistent='Cerrar')
-        return super().form_valid(form)
+        return HttpResponseRedirect(self.success_url)
+    
 
 class UpdatePostView(UpdateView):
 
@@ -42,9 +61,30 @@ class UpdatePostView(UpdateView):
     template_name = "posts/update_post.html"
     success_url = reverse_lazy("list_posts")
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        tags = list(Tag.objects.all().values_list('name', flat=True))
+        context['tags'] = json.dumps(tags)
+        tags_selected = list(self.object.tags.all().values_list('name', flat=True))
+        context['selected_tags'] = json.dumps(tags_selected)
+
+        return context
+
     def form_valid(self, form):
+
+        update_post = form.save()
+
+        tags_selected = self.request.POST.get("tags", "[]")
+        tags_list = json.loads(tags_selected)
+        update_post.tags.clear()
+
+        for tag_name in tags_list:
+            tag = Tag.objects.filter(name=tag_name).first()
+            if tag:
+                update_post.tags.add(tag)
+
         sweetify.success(self.request, 'Publicación actualizada con exito!', persistent='Cerrar')
-        return super().form_valid(form)
+        return HttpResponseRedirect(self.success_url)
     
 class DeletePostView(DeleteView):
 

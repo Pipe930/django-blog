@@ -5,4 +5,4 @@ class CreatePostForm(ModelForm):
 
     class Meta:
         model = Post
-        fields = ['title', 'subtitle', 'content', 'thumbnail', 'published', 'author']
+        fields = ['title', 'subtitle', 'content', 'thumbnail', 'published', 'category', 'author']

@@ -1,0 +1,193 @@
+{% extends 'main.html' %}
+
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+
+{% block content %}
+
+{% include 'navbar.html' %}
+
+<div class="container my-4 profile-page">
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="card profile-card p-4 text-center">
+                <div class="avatar-large mb-3">
+                    <div class="avatar-circle">{{ user.username|first|upper }}</div>
+                </div>
+                <h2 class="profile-username">{{ user.username }}</h2>
+                <p class="text-muted small mb-3">
+                    {% if user.status == 'ACTIVO' %}
+                    <span class="badge bg-success">Activo</span>
+                    {% elif user.status == 'INACTIVO' %}
+                    <span class="badge bg-secondary">Inactivo</span>
+                    {% elif user.status == 'SUSPENDIDO' %}
+                    <span class="badge bg-warning">Suspendido</span>
+                    {% elif user.status == 'BANEADO' %}
+                    <span class="badge bg-danger">Baneado</span>
+                    {% endif %}
+                </p>
+                {% if user.biography %}
+                <p class="bio mb-3">{{ user.biography }}</p>
+                {% endif %}
+                <div class="mb-3">
+                    <small class="text-muted">Miembro desde {{ user.created_at|date:"d M Y" }}</small>
+                </div>
+                {% if is_own_profile %}
+                <a href="" class="btn btn-primary w-100 mb-2">Editar perfil</a>
+                {% endif %}
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-body text-center">
+                    <div class="stat-item mb-3">
+                        <div class="stat-number">{{ user.posts.count }}</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <hr>
+                    <div class="stat-item">
+                        <div class="stat-number">{{ total_views }}</div>
+                        <div class="stat-label">Vistas totales</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="card mb-4">
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home"
+                            type="button" role="tab" aria-controls="home" aria-selected="true">Perfil</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile"
+                            type="button" role="tab" aria-controls="profile" aria-selected="false">Mis
+                            Publicaciones</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact"
+                            type="button" role="tab" aria-controls="contact" aria-selected="false">Contacto</button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="myTabContent">
+                    <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                        <div class="card-header">
+                            <h5 class="mb-0">Información Personal</h5>
+                        </div>
+                        <div class="card-body">
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Nombre:</label>
+                                    <p class="mb-2">{{user.username}}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Correo:</label>
+                                    <p>{{user.email}}</p>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Fecha de registro:</label>
+                                    <p class="mb-2">{{user.created_at}}</p>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Estado:</label>
+                                    <p><span class="badge bg-success">Activo</span></p>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label fw-bold">Biografia:</label>
+                                    <p>{{user.biography}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                        <div class="card-header">
+                            <h5 class="mb-0">Posts recientes</h5>
+                        </div>
+                        {% if user.posts.all %}
+                        <div class="card-body">
+                            {% for post in user.posts.all|slice:":10" %}
+                            <div class="post-item mb-3 pb-3 border-bottom">
+                                <div class="row g-3">
+                                    {% if post.thumbnail %}
+                                    <div class="col-3 col-md-2">
+                                        <img src="{{ post.thumbnail.url }}" alt="{{ post.title }}"
+                                            class="img-fluid rounded">
+                                    </div>
+                                    <div class="col-9 col-md-10">
+                                        {% else %}
+                                        <div class="col-12">
+                                            {% endif %}
+                                            <h6 class="mb-1"><a href="/posts/{{ post.id_post }}/"
+                                                    class="text-decoration-none">{{ post.title }}</a></h6>
+                                            <p class="text-muted small mb-2">{{ post.subtitle|truncatechars:80 }}
+                                            </p>
+                                            <div class="post-meta small text-muted">
+                                                <span><i class="fa-regular fa-eye"></i> {{ post.views }}</span>
+                                                <span class="ms-2"><i class="fa-regular fa-thumbs-up"></i> {{
+                                                    post.likes
+                                                    }}</span>
+                                                <span class="ms-2"><i class="fa-regular fa-comments"></i> {{
+                                                    post.comments_count
+                                                    }}</span>
+                                                <span class="ms-2"><i class="fa-regular fa-calendar"></i> {{
+                                                    post.created_at|date:"d M Y" }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% else %}
+                            <div class="card-body text-center text-muted">
+                                <p>Este usuario aún no ha publicado posts.</p>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
+                        <div class="card-header">
+                            <h5 class="mb-0">Cambiar Contraseña</h5>
+                        </div>
+
+                        <div class="card-body">
+                            <form novalidate>
+                                <div class="mb-3">
+                                    <label class="form-label">Contraseña actual</label>
+                                    <input type="password" class="form-control">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Nueva contraseña</label>
+                                    <input type="password" class="form-control">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Confirmar nueva contraseña</label>
+                                    <input type="password" class="form-control">
+                                </div>
+
+                                <button class="btn btn-success mt-2">Actualizar contraseña</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/profile.js' %}"></script>
+{% endblock %}

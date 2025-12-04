@@ -1,5 +1,10 @@
 {% extends 'dashboard.html' %}
 
+{% load static %}
+{% block css_dashboard %}
+<link rel="stylesheet" href="{% static 'css/create_post.css' %}">
+{% endblock %}
+
 {% block content_main %}
 
 <div class="pt-3">
@@ -11,7 +16,7 @@
         </a>
     </div>
 
-    <form method="post" class="needs-validation" enctype="multipart/form-data" novalidate>
+    <form action="{% url 'update_post' post.id_post %}" method="post" class="needs-validation" enctype="multipart/form-data" novalidate>
         {% csrf_token %}
 
         <div class="mb-3">
@@ -58,7 +63,6 @@
             cols="30" 
             rows="5" 
             class="form-control"
-            required
             >{{form.content.value}}</textarea>
             {% if form.content.errors %}
                 <div class="invalid-feedback">
@@ -67,6 +71,11 @@
             {% endif %}
         </div>
 
+        {% if form.instance.thumbnail %}
+            <p class="fw-bold">Imagen actual:</p>
+            <img src="{{ form.instance.thumbnail.url }}" class="img-fluid rounded mb-3" width="250">
+            <p class="text-muted">Archivo actual: <a href="{{ form.instance.thumbnail.url }}" class="link-primary">{{ form.instance.thumbnail.name }}</a></p>
+        {% endif %}
         <div class="mb-3">
             <label for="id_thumbnail" class="form-label">Imagen</label>
             <input 
@@ -84,11 +93,7 @@
         </div>
 
         <div class="form-check form-switch mb-3 d-inline-block" style="font-size: 18px;">
-            {% if form.published.value %}
-                <input class="form-check-input" type="checkbox" id="id_published" role="switch" name="{{form.published.name}}" checked>
-            {% else %}
-                <input class="form-check-input" type="checkbox" id="id_published" role="switch" name="{{form.published.name}}">
-            {% endif %}
+            <input class="form-check-input" type="checkbox" id="id_published" role="switch" name="{{form.published.name}}" {% if form.published.value %}checked{% endif %}>
             <label class="form-check-label" for="id_published">
                 Publico
             </label>
@@ -107,6 +112,7 @@
             id="id_author"
             required
             >
+                <option value="" selected>----</option>
                 {% for user in form.fields.author.queryset %}
                     {% if user.id == form.author.value %}
                         <option value="{{ user.id }}" selected>
@@ -119,6 +125,42 @@
                     {% endif %}
                 {% endfor %}
             </select>
+            {% if form.author.errors %}
+                <div class="invalid-feedback">
+                    {{ form.author.errors.as_text|slice:":-1"|cut:"* " }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_category" class="form-label">Categoria</label>
+            <select 
+            class="form-select {% if form.category.errors %} is-invalid {% endif %}" 
+            name="{{ form.category.name }}"
+            id="id_category"
+            required
+            >
+                <option value="" selected>----</option>
+                {% for category in form.fields.category.queryset %}
+                    {% if category.id_category == form.category.value %}
+                        <option value="{{ category.id_category }}" selected>
+                            {{ category.name }}
+                        </option>
+                    {% else %}
+                        <option value="{{ category.id_category }}">
+                            {{ category.name }}
+                        </option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold mt-3">Etiquetas</label>
+            <div id="selected-tags" class="d-flex flex-wrap gap-2 mb-2"></div>
+            <input type="text" id="tag-search" class="form-control" placeholder="Buscar etiquetas...">
+            <div id="tags-list" class="list-group mt-2 tag-list-container"></div>
+            <input type="hidden" name="tags" id="tags-selected-input">
         </div>
 
         {% if form.non_field_errors %}
@@ -129,8 +171,14 @@
             </div>
         {% endif %}
 
+        <div id="list-tags-data" data-tags="{{ tags }}"></div>
+        <div id="list-tags-selected-data" data-tags-selected="{{ selected_tags }}"></div>
         <button type="submit" class="btn btn-primary">Actualizar Publicación</button>
     </form>
 </div>
 
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/update_post.js' %}"></script>
 {% endblock %}

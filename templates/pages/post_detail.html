@@ -15,9 +15,6 @@
         <main class="col-lg-8">
             <article class="card mb-4 shadow-sm">
                 <div class="card-body">
-                    <a class="btn btn-dark mb-2" href="{% url 'posts' %}">
-                        <i class="fa-solid fa-angle-left"></i>
-                    </a>
                     <h1 class="post-title">{{ post.title | title }}</h1>
                     <h3 class="small">{{post.subtitle}}</h3>
 
@@ -78,8 +75,8 @@
                         <button class="btn btn-primary">Comentar</button>
                     </form>
                     {% else %}
-                    <p>Para comentar, <a href="{% url 'login' %}">inicia sesión</a> o <a
-                            href="{% url 'register' %}">regístrate</a>.</p>
+                    <p>Para comentar, <a href="{% url 'login' %}" class="link-primary">inicia sesión</a> o <a
+                            href="{% url 'register' %}" class="link-primary">regístrate</a>.</p>
                     {% endif %}
                 </div>
             </section>

@@ -4,7 +4,9 @@
 
 {% block css %}
 <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
-{% endblock %}
+{% block css_dashboard %}
+{% endblock css_dashboard %}
+{% endblock css %}
 
 {% block title %}Dashboard{% endblock %}
 

@@ -35,7 +35,7 @@
                         <div class="row g-0 h-100">
                             <div class="col-4">
                                 {% if post.thumbnail %}
-                                <img src="http://localhost:8000/media/{{ post.thumbnail }}"
+                                <img src="{{ post.thumbnail.url }}"
                                     class="img-fluid rounded-start post-thumb" alt="{{ post.title }}">
                                 {% else %}
                                 <div class="post-thumb placeholder"></div>
