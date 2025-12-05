@@ -1,5 +1,8 @@
-from django.forms import Form, CharField
+from django.forms import Form, CharField, ModelForm
 from apps.common.functions_passwords import valid_passwords
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
 
 class AuthenticationForm(Form):
     username = CharField(max_length=60, required=True)
@@ -25,3 +28,10 @@ class ChangePasswordForm(Form):
         cleaned_data = super().clean()
         valid_passwords(cleaned_data)
         return cleaned_data
+    
+class UpdateProfileForm(ModelForm):
+
+    class Meta:
+
+        model = User
+        fields = ("username", "email", "biography")

@@ -1,10 +1,10 @@
 from django.contrib.auth import authenticate, login, logout, get_user_model
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.forms import PasswordResetForm
-from django.http import HttpResponseRedirect
-from django.views.generic import FormView, RedirectView, CreateView, DetailView
+from django.http import HttpResponseRedirect, Http404
+from django.views.generic import FormView, RedirectView, CreateView, DetailView, UpdateView
 from apps.users.forms import CreateUserForm
-from .forms import AuthenticationForm, ResetPasswordForm, ChangePasswordForm
+from .forms import AuthenticationForm, ResetPasswordForm, ChangePasswordForm, UpdateProfileForm
 from django.urls import reverse_lazy
 from django.template.loader import render_to_string
 from django.core.mail import send_mail, BadHeaderError
@@ -152,3 +152,22 @@ class ProfileView(LoginRequiredMixin, DetailView):
 
     def get_object(self, queryset=None):
         return self.request.user
+    
+class UpdateProfileView(LoginRequiredMixin, UpdateView):
+
+    model = User
+    form_class = UpdateProfileForm
+    template_name = "pages/update_profile.html"
+    success_url = reverse_lazy("profile")
+
+    def get_object(self, queryset=None):
+        username = self.kwargs.get("username")
+        try:
+            user = self.model.objects.get(username=username)
+        except User.DoesNotExist:
+            raise Http404
+        return user
+
+    def form_valid(self, form):
+        sweetify.success(self.request, title="Perfil Actualizado", text="Tu perfil a sido actualizado con exito.", persistent='Cerrar')
+        return super().form_valid(form)

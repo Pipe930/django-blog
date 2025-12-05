@@ -10,11 +10,9 @@ class CreateUserForm(ModelForm):
 
     class Meta:
         model = User
-        fields = ['username', 'email', 'password']
+        fields = ('username', 'email', 'password')
 
     def clean(self):
-        
-        """Valida que las contraseñas coincidan."""
         cleaned_data = super().clean()
         valid_passwords(cleaned_data)
         return cleaned_data
@@ -23,4 +21,4 @@ class UpdateUserForm(ModelForm):
 
     class Meta:
         model = User
-        fields = ['username', 'email', 'status', 'biography']
+        fields = ('username', 'email', 'status', 'biography')

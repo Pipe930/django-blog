@@ -1,5 +1,6 @@
 from apps.common.models import BaseModel, SoftDeleteModel
 from django.contrib.auth import get_user_model
+from django_ckeditor_5.fields import CKEditor5Field
 from django.db import models
 from uuid import uuid4
 from django.utils.text import slugify
@@ -51,7 +52,7 @@ class Post(BaseModel, SoftDeleteModel):
     title = models.CharField(max_length=255)
     subtitle = models.CharField(max_length=255, blank=True, null=True)
     slug = models.SlugField(unique=True)
-    content = models.TextField()
+    content = CKEditor5Field('Text', config_name='default', null=True, blank=True)
     thumbnail = models.ImageField(upload_to='posts/thumbnails/', blank=True, null=True)
     published = models.BooleanField(default=False)
     views = models.PositiveIntegerField(default=0)

@@ -47,7 +47,7 @@
                                         <a href="{% url 'post_detail' post.slug %}"
                                             class="stretched-link text-decoration-none text-dark">{{ post.title }}</a>
                                     </h5>
-                                    <p class="card-text mb-2 text-truncate">{{ post.content|truncatechars:120 }}</p>
+                                    <p class="card-text mb-2 text-truncate">{{ post.subtitle }}</p>
                                     <div class="mt-auto d-flex flex-column align-items-baseline small text-muted">
                                         <div>
                                             <i class="fa-regular fa-clock"></i>
@@ -60,6 +60,10 @@
                                             <span class="me-1">{{ post.views }}</span>
                                             <i class="fa-regular fa-comments"></i>
                                             {{ post.comments_count }}
+                                            <span class="ms-2">
+                                                <i class="fa-regular fa-thumbs-up"></i> 
+                                                {{ post.likes }}
+                                            </span>
                                         </div>
                                     </div>
                                 </div>

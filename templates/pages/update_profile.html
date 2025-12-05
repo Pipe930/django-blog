@@ -1,0 +1,86 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+{% include 'navbar.html' %}
+
+<div class="d-flex justify-content-center py-5">
+    <div class="card shadow-sm w-50">
+        <div class="card-body p-5">
+            <h3 class="card-title text-center">Actualizar Perfil</h3>
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {% for error in form.non_field_errors %}
+                        {{ error }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <form action="{% url 'update_profile' request.user.username %}" method="post" class="needs-validation" novalidate>
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="form_username" class="form-label">Usuario</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+                        <input 
+                        name="{{form.username.name}}" 
+                        type="text" 
+                        maxlength="60"
+                        class="form-control {% if form.username.errors %} is-invalid {% endif %}"
+                        id="form_username"
+                        value="{{form.username.value}}"
+                        required>
+                    </div>
+                    <div id="passwordHelpBlock" class="form-text">
+                        Maximo de 60 caracteres o menos, puede tener letras y números. No puede tener espacios ni caracteres especiales.
+                    </div>
+                    {% if form.username.errors %}
+                        <div class="invalid-feedback d-block">
+                            {{ form.username.errors.as_text|slice:":-1"|cut:"* " }}
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="form_email" class="form-label">Correo</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-envelope"></i>
+                        </span>
+                        <input 
+                        name="{{form.email.name}}" 
+                        type="email" 
+                        maxlength="255" 
+                        placeholder="example@gmail.com" 
+                        class="form-control {% if form.email.errors %} is-invalid {% endif %}" 
+                        id="form_email"
+                        value="{{form.email.value}}"
+                        >
+                    </div>
+                    {% if form.email.errors %}
+                        <div class="invalid-feedback d-block">
+                            {{ form.email.errors.as_text|slice:":-1"|cut:"* " }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_biography" class="form-label">Biografia</label>
+                    <textarea name="{{ form.biography.name }}" id="id_biography" cols="30" rows="5" class="form-control">{{form.biography.value}}</textarea>
+                    {% if form.biography.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.biography.errors.as_text|slice:":-1"|cut:"* " }}
+                        </div>
+                    {% endif %}
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mb-2">Actualizar Perfil</button>
+                <a class="btn btn-warning w-100" href="{% url 'profile' %}">Volver</a>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+
+{% endblock %}
