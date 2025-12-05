@@ -1,4 +1,5 @@
-from django.forms import ModelForm, CharField, ValidationError
+from django.forms import ModelForm, CharField
+from apps.common.functions_passwords import valid_passwords
 from django.contrib.auth import get_user_model
 
 User = get_user_model()
@@ -15,15 +16,7 @@ class CreateUserForm(ModelForm):
         
         """Valida que las contraseñas coincidan."""
         cleaned_data = super().clean()
-        password = cleaned_data.get('password')
-        re_password = cleaned_data.get('re_password')
-
-        if password != re_password:
-            raise ValidationError("Las contraseñas no coinciden.")
-        
-        if len(password) < 8:
-            raise ValidationError("La contraseña debe tener al menos 8 caracteres.")
-        
+        valid_passwords(cleaned_data)
         return cleaned_data
 
 class UpdateUserForm(ModelForm):

@@ -32,8 +32,18 @@
                         </button>
                         <ul class="dropdown-menu">
                             <li>
-                                <a class="dropdown-item" href="{% url 'profile' %}">Perfil</a>
+                                <a class="dropdown-item" href="">
+                                    <i class="fa-solid fa-file-circle-plus"></i>
+                                    Crear Post
+                                </a>
                             </li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'profile' %}">
+                                    <i class="fa-solid fa-user"></i>
+                                    Perfil
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
                             <li>
                                 <a href="{% url 'logout' %}" class="dropdown-item">
                                     <i class="fa-solid fa-arrow-right-from-bracket"></i>

@@ -1,12 +1,10 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
   const tabButtons = document.querySelectorAll('[data-bs-toggle="tab"]');
   const tabPanes = document.querySelectorAll(".tab-pane");
 
   tabButtons.forEach((btn) => {
     btn.addEventListener("shown.bs.tab", (event) => {
-      tabPanes.forEach((pane) => {
-        pane.classList.add("d-none");
-      });
+      tabPanes.forEach((pane) => pane.classList.add("d-none"));
 
       const targetSelector = event.target.getAttribute("data-bs-target");
       const targetPane = document.querySelector(targetSelector);

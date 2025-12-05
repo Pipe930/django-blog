@@ -123,17 +123,16 @@
             <div class="card mb-3 p-3 sticky-top">
                 <h6 class="fw-bold">Categorías</h6>
                 <div class="list-group mb-3">
-                    <a href="?category=tecnologia" class="list-group-item list-group-item-action">Tecnología</a>
-                    <a href="?category=videojuegos" class="list-group-item list-group-item-action">Videojuegos</a>
-                    <a href="?category=fotografia" class="list-group-item list-group-item-action">Fotografía</a>
-                    <a href="?category=offtopic" class="list-group-item list-group-item-action">Off-topic</a>
+                    {% for category in categories %}
+                        <a href="?category={{category}}" class="list-group-item list-group-item-action">{{category}}</a>
+                    {% endfor %}
                 </div>
 
                 <h6 class="fw-bold">Etiquetas</h6>
                 <div class="tags mb-2">
-                    <a href="?tag=python" class="tag">python</a>
-                    <a href="?tag=django" class="tag">django</a>
-                    <a href="?tag=fotografia" class="tag">fotografia</a>
+                    {% for tag in tags %}
+                        <a href="?tag={{tag}}" class="tag">{{tag}}</a>
+                    {% endfor %}
                 </div>
 
                 <div class="mt-3">

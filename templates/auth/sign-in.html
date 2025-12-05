@@ -10,8 +10,8 @@
     <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <script src="https://kit.fontawesome.com/61c7357f5f.js" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="{% static 'css/sign-in.css' %}">
     {% block css %}
+    <link rel="stylesheet" href="{% static 'css/sign-in.css' %}">
     {% endblock %}
 
     <title>
@@ -69,11 +69,18 @@
                         </div>
                         <button type="submit" class="btn btn-success w-100 mb-2">Iniciar Sesión</button>
                         <a href="{% url 'register' %}" class="btn btn-outline-primary w-100 mb-3">Registrarse</a>
-                        <a class="link-primary card-text text-center mb-3" href="">¿Olvidaste tu contraseña?</a>
+                        <a class="link-primary card-text text-center mb-3" href="{% url 'forgot_password' %}">¿Olvidaste tu contraseña?</a>
                     </form>
                 </div>
             </div>
         {% endblock %}
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.6.5/sweetalert2.all.min.js" crossorigin="anonymous"></script>
+
+    {% load sweetify %}
+    {% sweetify %}
 </body>
 </html>

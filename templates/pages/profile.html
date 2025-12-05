@@ -10,7 +10,7 @@
 
 {% include 'navbar.html' %}
 
-<div class="container my-4 profile-page">
+<div class="container my-5 profile-page">
     <div class="row">
         <div class="col-lg-3 mb-4">
             <div class="card profile-card p-4 text-center">
@@ -31,13 +31,13 @@
                 </p>
                 {% if user.biography %}
                 <p class="bio mb-3">{{ user.biography }}</p>
+                {% else %}
+                <p class="bio mb-3">(Sin biografia)</p>
                 {% endif %}
                 <div class="mb-3">
                     <small class="text-muted">Miembro desde {{ user.created_at|date:"d M Y" }}</small>
                 </div>
-                {% if is_own_profile %}
-                <a href="" class="btn btn-primary w-100 mb-2">Editar perfil</a>
-                {% endif %}
+                <a href="" class="btn btn-outline-primary w-100 mb-2">Editar perfil</a>
             </div>
 
             <div class="card mt-3">
@@ -48,7 +48,7 @@
                     </div>
                     <hr>
                     <div class="stat-item">
-                        <div class="stat-number">{{ total_views }}</div>
+                        <div class="stat-number">0</div>
                         <div class="stat-label">Vistas totales</div>
                     </div>
                 </div>
@@ -67,15 +67,12 @@
                             type="button" role="tab" aria-controls="profile" aria-selected="false">Mis
                             Publicaciones</button>
                     </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact"
-                            type="button" role="tab" aria-controls="contact" aria-selected="false">Contacto</button>
-                    </li>
                 </ul>
                 <div class="tab-content" id="myTabContent">
                     <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
-                        <div class="card-header">
+                        <div class="card-header d-flex align-items-center">
                             <h5 class="mb-0">Información Personal</h5>
+                            <a href="{% url 'change_password' %}" class="btn btn-success ms-auto btn-sm">Cambiar Contraseña</a>
                         </div>
                         <div class="card-body">
 
@@ -86,7 +83,14 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label fw-bold">Correo:</label>
-                                    <p>{{user.email}}</p>
+                                    <div class="d-flex">
+                                        <p class="me-2">{{user.email}}</p>
+                                        {% if user.is_verified %}
+                                            <span class="badge bg-success">Verificado</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">No verificado</span>
+                                        {% endif %}
+                                    </div>
                                 </div>
 
                                 <div class="col-md-6">
@@ -95,12 +99,16 @@
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="form-label fw-bold">Estado:</label>
-                                    <p><span class="badge bg-success">Activo</span></p>
+                                    <label class="form-label fw-bold">Ultima Sesión:</label>
+                                    <p>{{user.last_login}}</p>
                                 </div>
                                 <div class="col-md-12">
                                     <label class="form-label fw-bold">Biografia:</label>
-                                    <p>{{user.biography}}</p>
+                                    {% if user.biography %}
+                                        <p>{{user.biography}}</p>
+                                    {% else %}
+                                        <p>(Sin biografia)</p>
+                                    {% endif %}
                                 </div>
                             </div>
                         </div>
@@ -110,15 +118,13 @@
                         <div class="card-header">
                             <h5 class="mb-0">Posts recientes</h5>
                         </div>
-                        {% if user.posts.all %}
                         <div class="card-body">
                             {% for post in user.posts.all|slice:":10" %}
                             <div class="post-item mb-3 pb-3 border-bottom">
                                 <div class="row g-3">
                                     {% if post.thumbnail %}
                                     <div class="col-3 col-md-2">
-                                        <img src="{{ post.thumbnail.url }}" alt="{{ post.title }}"
-                                            class="img-fluid rounded">
+                                        <img src="{{ post.thumbnail.url }}" alt="{{ post.title }}" class="img-fluid rounded">
                                     </div>
                                     <div class="col-9 col-md-10">
                                         {% else %}
@@ -130,52 +136,20 @@
                                             </p>
                                             <div class="post-meta small text-muted">
                                                 <span><i class="fa-regular fa-eye"></i> {{ post.views }}</span>
-                                                <span class="ms-2"><i class="fa-regular fa-thumbs-up"></i> {{
-                                                    post.likes
-                                                    }}</span>
-                                                <span class="ms-2"><i class="fa-regular fa-comments"></i> {{
-                                                    post.comments_count
-                                                    }}</span>
-                                                <span class="ms-2"><i class="fa-regular fa-calendar"></i> {{
-                                                    post.created_at|date:"d M Y" }}</span>
+                                                <span class="ms-2"><i class="fa-regular fa-thumbs-up"></i>{{ post.likes }}</span>
+                                                <span class="ms-2"><i class="fa-regular fa-comments"></i>{{ post.comments_count }}</span>
+                                                <span class="ms-2"><i class="fa-regular fa-calendar"></i>{{ post.created_at|date:"d M Y" }}</span>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                {% endfor %}
+                            
                             </div>
-                            {% else %}
+                            {% empty %}
                             <div class="card-body text-center text-muted">
                                 <p>Este usuario aún no ha publicado posts.</p>
                             </div>
-                            {% endif %}
-                        </div>
-                    </div>
-
-                    <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
-                        <div class="card-header">
-                            <h5 class="mb-0">Cambiar Contraseña</h5>
-                        </div>
-
-                        <div class="card-body">
-                            <form novalidate>
-                                <div class="mb-3">
-                                    <label class="form-label">Contraseña actual</label>
-                                    <input type="password" class="form-control">
-                                </div>
-
-                                <div class="mb-3">
-                                    <label class="form-label">Nueva contraseña</label>
-                                    <input type="password" class="form-control">
-                                </div>
-
-                                <div class="mb-3">
-                                    <label class="form-label">Confirmar nueva contraseña</label>
-                                    <input type="password" class="form-control">
-                                </div>
-
-                                <button class="btn btn-success mt-2">Actualizar contraseña</button>
-                            </form>
+                            {% endfor %}
                         </div>
                     </div>
                 </div>

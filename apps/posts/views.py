@@ -1,5 +1,5 @@
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
-from .models import Post, Tag
+from .models import Post, Tag, Category
 from django.http import HttpResponseRedirect
 from django.db.models import Q
 from .forms import CreatePostForm
@@ -20,7 +20,7 @@ class ListPostsView(ListView):
         if search:
             queryset = queryset.filter(
                 Q(title__icontains=search) |
-                Q(content__icontains=search)
+                Q(subtitle__icontains=search)
             )
 
         return queryset
@@ -104,15 +104,26 @@ class ListPostsPublicView(ListView):
     context_object_name = "list_posts"
     paginate_by = 20
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['categories'] = Category.objects.all().values_list('name', flat=True)
+        context['tags'] = Tag.objects.all().values_list('name', flat=True)
+
+        return context
+
     def get_queryset(self):
         queryset = Post.objects.filter(published=True).order_by("-created_at")
         search = self.request.GET.get("search")
+        category = self.request.GET.get("category")
 
         if search:
             queryset = queryset.filter(
                 Q(title__icontains=search) |
                 Q(content__icontains=search)
             )
+        
+        if category:
+            queryset = queryset.filter(category__name__iexact=category)
 
         return queryset
     

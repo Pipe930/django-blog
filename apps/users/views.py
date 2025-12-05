@@ -6,6 +6,7 @@ from django.contrib.auth import get_user_model
 from .forms import CreateUserForm, UpdateUserForm
 from .models import User
 from django.utils import timezone
+from apps.common.functions_passwords import valid_len_password
 import sweetify
 
 User = get_user_model()
@@ -37,6 +38,7 @@ class CreateUserView(CreateView):
     def form_valid(self, form):
 
         del form.cleaned_data["re_password"]
+        valid_len_password(form.cleaned_data.get("password"), form)
         self.model.objects.create_user(**form.cleaned_data)
         sweetify.success(self.request, 'Usuario creado con exito!', persistent='Cerrar')
         return HttpResponseRedirect(self.success_url)
