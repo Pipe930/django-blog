@@ -96,15 +96,15 @@
                     {% endif %}
 
                     {% for num in paginator.page_range %}
-                    {% if num == page_obj.number %}
-                    <li class="page-item active"><span class="page-link">{{ num }}</span></li>
-                    {% else %}
-                    <li class="page-item">
-                        <a class="page-link"
-                            href="?page={{ num }}{% if request.GET.search %}&q={{ request.GET.search }}{% endif %}">{{
-                            num }}</a>
-                    </li>
-                    {% endif %}
+                        {% if num == page_obj.number %}
+                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                        {% else %}
+                        <li class="page-item">
+                            <a class="page-link"
+                                href="?page={{ num }}{% if request.GET.search %}&q={{ request.GET.search }}{% endif %}">{{
+                                num }}</a>
+                        </li>
+                        {% endif %}
                     {% endfor %}
 
                     {% if page_obj.has_next %}

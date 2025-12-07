@@ -4,8 +4,16 @@ from django_ckeditor_5.fields import CKEditor5Field
 from django.db import models
 from uuid import uuid4
 from django.utils.text import slugify
+from os.path import join
+from datetime import datetime
 
 User = get_user_model()
+
+def name_image(request, name_image):
+    name_old = name_image
+    date_now = datetime.now().strftime('%Y%m%d%H:%M:%S')
+    name_image = '%s%s' % (date_now, name_old)
+    return join('posts/thumbnails/', name_image)
 
 class Category(models.Model):
 
@@ -47,13 +55,12 @@ class Tag(models.Model):
         return super().save(*args, **kwargs)
 
 class Post(BaseModel, SoftDeleteModel):
-
     id_post = models.BigAutoField(primary_key=True)
     title = models.CharField(max_length=255)
     subtitle = models.CharField(max_length=255, blank=True, null=True)
     slug = models.SlugField(unique=True)
     content = CKEditor5Field('Text', config_name='default', null=True, blank=True)
-    thumbnail = models.ImageField(upload_to='posts/thumbnails/', blank=True, null=True)
+    thumbnail = models.ImageField(upload_to=name_image, blank=True, null=True)
     published = models.BooleanField(default=False)
     views = models.PositiveIntegerField(default=0)
     likes = models.PositiveIntegerField(default=0)
@@ -76,3 +83,15 @@ class Post(BaseModel, SoftDeleteModel):
             uuid_str = str(uuid4())[:16]
             self.slug = slugify(f"{self.title}-{uuid_str}")
         super().save(*args, **kwargs)
+
+class Reaction(models.Model):
+
+    id_reaction = models.BigAutoField(primary_key=True)
+    reaction = models.BooleanField()
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name="reactions")
+
+    class Meta:
+        db_table = 'reaction'
+        verbose_name = 'Reaction'
+        verbose_name_plural = 'Reactions'

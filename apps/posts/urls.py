@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import ListPostsView, CreatePostView, UpdatePostView, DeletePostView, ListPostsPublicView, DetailPostPublicView
+from .views import ListPostsView, CreatePostView, UpdatePostView, DeletePostView, ListPostsPublicView, DetailPostPublicView, like_post_view
 
 urlpatterns = [
     path("", ListPostsView.as_view(), name="list_posts"),
@@ -11,4 +11,5 @@ urlpatterns = [
 urlspublics = [
     path("", ListPostsPublicView.as_view(), name="posts"),
     path("<slug:slug>", DetailPostPublicView.as_view(), name="post_detail"),
+    path("post/like/<int:pk>", like_post_view, name="like_post")
 ]

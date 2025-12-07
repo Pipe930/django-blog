@@ -1,9 +1,11 @@
-from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
-from .models import Post, Tag, Category
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView, RedirectView
+from .models import Post, Tag, Category, Reaction
 from django.http import HttpResponseRedirect
+from django.shortcuts import get_object_or_404
+from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from .forms import CreatePostForm
-from django.urls import reverse_lazy
+from django.urls import reverse_lazy, reverse
 import sweetify
 import json
 
@@ -133,3 +135,32 @@ class DetailPostPublicView(DetailView):
     template_name = "pages/post_detail.html"
     context_object_name = "post"
     slug_field = "slug"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        if self.request.user:
+            post = kwargs.get("object")
+            context["liked"] = Reaction.objects.filter(user=self.request.user.id, post=post.id_post).exists()
+        return context
+
+@login_required
+def like_post_view(request, pk:int):
+
+    if request.method == "POST":
+        post = get_object_or_404(Post, id_post=pk)
+        reaction_find = Reaction.objects.filter(user=request.user.id, post=post.id_post).first()
+
+        if reaction_find:
+            reaction_find.delete()
+            post.likes -= 1
+        else:
+            Reaction.objects.create(
+                reaction = True,
+                user = request.user,
+                post = post
+            )
+            post.likes += 1
+        
+        post.save()
+
+        return HttpResponseRedirect(reverse("post_detail", args=[post.slug]))
