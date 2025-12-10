@@ -1,6 +1,7 @@
 {% extends 'main.html' %}
 
 {% load static %}
+{% load humanize %}
 
 {% block css %}
 <link rel="stylesheet" href="{% static 'css/post_detail.css' %}">
@@ -20,8 +21,8 @@
 
                     <div class="post-meta mb-3 text-muted small">
                         <span class="me-2"><i class="fa-regular fa-user"></i> {{ post.author.username }}</span>
-                        <span class="me-2"><i class="fa-regular fa-clock"></i> {{ post.created_at }}</span>
-                        <span class="me-2"><i class="fa-regular fa-eye"></i> {{ post.views }} vistas</span>
+                        <span class="me-2"><i class="fa-regular fa-clock"></i> {{ post.created_at | date }}</span>
+                        <span class="me-2"><i class="fa-regular fa-eye"></i> {{ post.views_count }} vistas</span>
                     </div>
 
                     {% if post.thumbnail %}
@@ -68,9 +69,8 @@
                 <ul class="list-unstyled">
                     {% for comment in comments %}
                     <li class="media mb-3">
-                        <div class="me-3 avatar-placeholder">{{ comment.author.username|first|upper }}</div>
                         <div class="media-body">
-                            <div class="small text-muted">{{ comment.author.username }} · {{ comment.created_at }}</div>
+                            <div class="small text-muted">{{ comment.user.username }} · {{ comment.created_at | naturaltime }}</div>
                             <div class="comment-body mt-1">{{ comment.content }}</div>
                         </div>
                     </li>
@@ -82,10 +82,10 @@
 
                 <div class="mt-4">
                     {% if request.user.is_authenticated %}
-                    <form action="{{ request.path }}" method="post">
+                    <form action="{{ request.path }}" method="post" novalidate>
                         {% csrf_token %}
                         <div class="mb-2">
-                            <textarea name="content" class="form-control" rows="3" placeholder="Añade un comentario..."
+                            <textarea name="{{form.content.name}}" class="form-control" rows="3" placeholder="Añade un comentario..."
                                 required></textarea>
                         </div>
                         <button class="btn btn-primary">Comentar</button>

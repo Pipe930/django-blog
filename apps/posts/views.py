@@ -1,10 +1,11 @@
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
-from .models import Post, Tag, Category, Reaction
+from .models import Post, Tag, Category, Reaction, PostViews
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404
+from django.utils.decorators import method_decorator
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
-from .forms import CreatePostForm
+from .forms import CreatePostForm, CreateCommentForm
 from django.urls import reverse_lazy, reverse
 import sweetify
 import json
@@ -42,7 +43,10 @@ class CreatePostView(CreateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         tags = list(get_all_tags())
-        context['tags'] = json.dumps(tags)
+
+        context.update({
+            'tags': json.dumps(tags)
+        })
 
         return context
     
@@ -73,16 +77,18 @@ class UpdatePostView(UpdateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         tags = list(get_all_tags())
-        context['tags'] = json.dumps(tags)
         tags_selected = list(self.object.tags.all().values_list('name', flat=True))
-        context['selected_tags'] = json.dumps(tags_selected)
+
+        context.update({
+            'tags': json.dumps(tags),
+            'selected_tags': json.dumps(tags_selected)
+        })
 
         return context
 
     def form_valid(self, form):
 
         update_post = form.save()
-
         tags_selected = self.request.POST.get("tags", "[]")
 
         if tags_selected:
@@ -117,22 +123,28 @@ class ListPostsPublicView(ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['categories'] = Category.objects.all().values_list('name', flat=True)
-        context['tags'] = get_all_tags()
+        context.update({
+            'categories': Category.objects.all().values_list('name', flat=True),
+            'tags': get_all_tags()
+        })
 
         return context
 
     def get_queryset(self):
         queryset = Post.objects.filter(published=True).order_by("-created_at")
         search = self.request.GET.get("search")
+        sort = self.request.GET.get("sort")
         category = self.request.GET.get("category")
 
         if search:
-            queryset = queryset.filter(
-                Q(title__icontains=search) |
-                Q(content__icontains=search)
-            )
+            queryset = queryset.filter(title__icontains=search)
         
+        if sort and sort == "new":
+            queryset = queryset.order_by("created_at")
+        
+        if sort and sort == "top":
+            queryset = queryset.order_by("views_count")
+
         if category:
             queryset = queryset.filter(category__name__iexact=category)
 
@@ -147,10 +159,44 @@ class DetailPostPublicView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        post = kwargs.get("object")
+        context.update({
+            'form': CreateCommentForm,
+            'comments': post.comments.all()
+        })
         if self.request.user:
-            post = kwargs.get("object")
-            context["liked"] = get_all_reactions(self.request.user.id, post.id_post).exists()
+            context.update({
+                'liked': get_all_reactions(self.request.user.id, post.id_post).exists()
+            })
+
         return context
+    
+    def get(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            post = self.get_object()
+            post_find, created_is = PostViews.objects.get_or_create(user=request.user, post=post)
+            if created_is:
+                post.views_count += 1
+                post.save()
+            
+        return super().get(request, *args, **kwargs)
+
+    @method_decorator(login_required)
+    def post(self, request, *args, **kwargs):
+
+        form = CreateCommentForm(request.POST)
+
+        if form.is_valid():
+            comment = form.save(commit=False)
+            post = self.get_object()
+            post.comments_count += 1
+            comment.post = post
+            comment.user = request.user
+            comment.save()
+            post.save()
+            sweetify.toast(request, "Tu comentario a sido registrado con exito.", "success")
+
+        return HttpResponseRedirect(reverse("post_detail", args=[self.get_object().slug]))
 
 @login_required
 def like_post_view(request, slug:str):

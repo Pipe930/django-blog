@@ -22,10 +22,7 @@ class ListUsersView(ListView):
         search = self.request.GET.get("search")
 
         if search:
-            queryset = queryset.filter(
-                Q(username__icontains=search) |
-                Q(email__icontains=search)
-            )
+            queryset = queryset.filter(username__icontains=search)
 
         return queryset
 

@@ -14,19 +14,28 @@ DEBUG = bool(env("DEBUG"))
 
 ALLOWED_HOSTS = []
 
-INSTALLED_APPS = [
+BASE_APPS = [
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.humanize'
+]
+
+LOCAL_APPS = [
     'apps.users.apps.UsersConfig',
     'apps.common.apps.CommonConfig',
     'apps.authusers.apps.AuthusersConfig',
     'apps.posts.apps.PostsConfig',
+]
+
+THIRD_APPS = [
     'sweetify',
     'django_ckeditor_5'
 ]
+
+INSTALLED_APPS = BASE_APPS + LOCAL_APPS + THIRD_APPS
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

@@ -55,6 +55,7 @@ class Tag(models.Model):
         return super().save(*args, **kwargs)
 
 class Post(BaseModel, SoftDeleteModel):
+
     id_post = models.BigAutoField(primary_key=True)
     title = models.CharField(max_length=255)
     subtitle = models.CharField(max_length=255, blank=True, null=True)
@@ -62,7 +63,7 @@ class Post(BaseModel, SoftDeleteModel):
     content = CKEditor5Field('Text', config_name='default', null=True, blank=True)
     thumbnail = models.ImageField(upload_to=name_image, blank=True, null=True)
     published = models.BooleanField(default=False)
-    views = models.PositiveIntegerField(default=0)
+    views_count = models.PositiveIntegerField(default=0)
     likes = models.PositiveIntegerField(default=0)
     dislikes = models.PositiveIntegerField(default=0)
     comments_count = models.PositiveIntegerField(default=0)
@@ -95,3 +96,29 @@ class Reaction(models.Model):
         db_table = 'reaction'
         verbose_name = 'Reaction'
         verbose_name_plural = 'Reactions'
+
+class Comment(BaseModel, SoftDeleteModel):
+
+    id_comment = models.BigAutoField(primary_key=True)
+    content = models.TextField()
+    likes = models.PositiveIntegerField(default=0)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="comments")
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name="comments")
+
+    class Meta:
+        db_table = 'comment'
+        verbose_name = 'Comment'
+        verbose_name_plural = 'Comments'
+
+
+class PostViews(models.Model):
+
+    id_post_views = models.BigAutoField(primary_key=True)
+    create_at = models.DateTimeField(auto_now_add=True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name="views")
+
+    class Meta:
+        db_table = 'post_views'
+        verbose_name = 'PostViews'
+        verbose_name_plural = 'PostViews'
