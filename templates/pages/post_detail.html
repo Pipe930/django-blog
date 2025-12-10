@@ -43,7 +43,7 @@
                         </div>
                     {% endif %}
                     <div class="contianer-likes d-flex align-items-center">
-                        <form action="{% url 'like_post' post.id_post %}" method="post">
+                        <form action="{% url 'like_post' post.slug %}" method="post">
                             {% csrf_token %}
                             <button type="submit" class="btn btn-success btn-sm fs-6">
                                 {% if liked %}
@@ -53,7 +53,7 @@
                                 {% endif %}
                             </button>
                         </form>
-                        <span class="ms-2 badge text-bg-success">
+                        <span class="ms-2 badge text-bg-dark">
                             {{post.likes}}
                             - Likes
                         </span>

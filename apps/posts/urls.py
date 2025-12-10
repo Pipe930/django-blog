@@ -11,5 +11,5 @@ urlpatterns = [
 urlspublics = [
     path("", ListPostsPublicView.as_view(), name="posts"),
     path("<slug:slug>", DetailPostPublicView.as_view(), name="post_detail"),
-    path("post/like/<int:pk>", like_post_view, name="like_post")
+    path("post/like/<str:slug>", like_post_view, name="like_post")
 ]

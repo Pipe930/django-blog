@@ -132,43 +132,51 @@ LOGIN_URL = '/auth/login'
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/'
 
-customColorPalette = [
-    {
-        'color': 'hsl(4, 90%, 58%)',
-        'label': 'Red'
-    },
-    {
-        'color': 'hsl(340, 82%, 52%)',
-        'label': 'Pink'
-    },
-    {
-        'color': 'hsl(291, 64%, 42%)',
-        'label': 'Purple'
-    },
-    {
-        'color': 'hsl(262, 52%, 47%)',
-        'label': 'Deep Purple'
-    },
-    {
-        'color': 'hsl(231, 48%, 48%)',
-        'label': 'Indigo'
-    },
-    {
-        'color': 'hsl(207, 90%, 54%)',
-        'label': 'Blue'
-    },
-]
-
 CKEDITOR_5_ALLOW_ALL_FILE_TYPES = True
 CKEDITOR_5_MAX_FILE_SIZE = 5
 CKEDITOR_5_UPLOAD_FILE_TYPES = ('jpeg', 'pdf', 'png', 'webp')
 CKEDITOR_5_CONFIGS = {
     'default': {
+        'blockToolbar': [
+            'paragraph', 'heading1', 'heading2', 'heading3',
+            '|',
+            'bulletedList', 'numberedList',
+            '|',
+            'blockQuote',
+        ],
         'toolbar': {
-            'items': ['heading', '|', 'bold', 'italic', 'link',
-                        'bulletedList', 'numberedList', 'blockQuote', 'imageUpload', ],
-                    }
+            'items': ('heading', '|', 'outdent', 'indent', '|', 'bold', 'italic', 'link', 'underline', 'strikethrough',
+                    'highlight', '|', 'sourceEditing', 'insertImage', 'bulletedList', 'numberedList', 'todoList',  'blockQuote', 
+                    '|', 'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor',  'mediaEmbed', 'removeFormat', 'insertTable'),
+            'shouldNotGroupWhenFull': 'true'
+        },
+        'image': {
+            'toolbar': ('imageTextAlternative', '|', 'imageStyle:alignLeft',
+                        'imageStyle:alignRight', 'imageStyle:alignCenter', 'imageStyle:side',  '|'),
+            'styles': (
+                'full',
+                'side',
+                'alignLeft',
+                'alignRight',
+                'alignCenter',
+            )
 
+        },
+        'table': {
+            'contentToolbar': ('tableColumn', 'tableRow', 'mergeTableCells',
+            'tableProperties', 'tableCellProperties')
+        },
+        'heading' : {
+            'options': (
+                { 'model': 'paragraph', 'title': 'Paragraph', 'class': 'ck-heading_paragraph' },
+                { 'model': 'heading1', 'view': 'h1', 'title': 'Heading 1', 'class': 'ck-heading_heading1' },
+                { 'model': 'heading2', 'view': 'h2', 'title': 'Heading 2', 'class': 'ck-heading_heading2' },
+                { 'model': 'heading3', 'view': 'h3', 'title': 'Heading 3', 'class': 'ck-heading_heading3' },
+                { 'model': 'heading4', 'view': 'h4', 'title': 'Heading 4', 'class': 'ck-heading_heading4' },
+                { 'model': 'heading5', 'view': 'h5', 'title': 'Heading 5', 'class': 'ck-heading_heading5' },
+                { 'model': 'heading6', 'view': 'h6', 'title': 'Heading 6', 'class': 'ck-heading_heading6' },
+            )
+        }
     }
 }
 

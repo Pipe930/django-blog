@@ -1,4 +1,4 @@
-from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView, RedirectView
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
 from .models import Post, Tag, Category, Reaction
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404
@@ -8,6 +8,12 @@ from .forms import CreatePostForm
 from django.urls import reverse_lazy, reverse
 import sweetify
 import json
+
+def get_all_tags():
+    return Tag.objects.all().values_list('name', flat=True)
+
+def get_all_reactions(id_user:int, id_post:int):
+    return Reaction.objects.filter(user=id_user, post=id_post)
 
 class ListPostsView(ListView):
     model = Post
@@ -35,7 +41,7 @@ class CreatePostView(CreateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        tags = list(Tag.objects.all().values_list('name', flat=True))
+        tags = list(get_all_tags())
         context['tags'] = json.dumps(tags)
 
         return context
@@ -45,12 +51,13 @@ class CreatePostView(CreateView):
         new_post = form.save()
 
         tags_json = self.request.POST.get("tags", "[]")
-        tags_list = json.loads(tags_json)
+        if tags_json:
+            tags_list = json.loads(tags_json)
 
-        for tag_name in tags_list:
-            tag = Tag.objects.filter(name=tag_name).first()
-            if tag:
-                new_post.tags.add(tag)
+            for tag_name in tags_list:
+                tag = Tag.objects.filter(name=tag_name).first()
+                if tag:
+                    new_post.tags.add(tag)
 
         sweetify.success(self.request, 'Publicación creada con exito!', persistent='Cerrar')
         return HttpResponseRedirect(self.success_url)
@@ -65,7 +72,7 @@ class UpdatePostView(UpdateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        tags = list(Tag.objects.all().values_list('name', flat=True))
+        tags = list(get_all_tags())
         context['tags'] = json.dumps(tags)
         tags_selected = list(self.object.tags.all().values_list('name', flat=True))
         context['selected_tags'] = json.dumps(tags_selected)
@@ -77,13 +84,15 @@ class UpdatePostView(UpdateView):
         update_post = form.save()
 
         tags_selected = self.request.POST.get("tags", "[]")
-        tags_list = json.loads(tags_selected)
-        update_post.tags.clear()
 
-        for tag_name in tags_list:
-            tag = Tag.objects.filter(name=tag_name).first()
-            if tag:
-                update_post.tags.add(tag)
+        if tags_selected:
+            tags_list = json.loads(tags_selected)
+            update_post.tags.clear()
+
+            for tag_name in tags_list:
+                tag = Tag.objects.filter(name=tag_name).first()
+                if tag:
+                    update_post.tags.add(tag)
 
         sweetify.success(self.request, 'Publicación actualizada con exito!', persistent='Cerrar')
         return HttpResponseRedirect(self.success_url)
@@ -109,7 +118,7 @@ class ListPostsPublicView(ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['categories'] = Category.objects.all().values_list('name', flat=True)
-        context['tags'] = Tag.objects.all().values_list('name', flat=True)
+        context['tags'] = get_all_tags()
 
         return context
 
@@ -140,15 +149,15 @@ class DetailPostPublicView(DetailView):
         context = super().get_context_data(**kwargs)
         if self.request.user:
             post = kwargs.get("object")
-            context["liked"] = Reaction.objects.filter(user=self.request.user.id, post=post.id_post).exists()
+            context["liked"] = get_all_reactions(self.request.user.id, post.id_post).exists()
         return context
 
 @login_required
-def like_post_view(request, pk:int):
+def like_post_view(request, slug:str):
 
     if request.method == "POST":
-        post = get_object_or_404(Post, id_post=pk)
-        reaction_find = Reaction.objects.filter(user=request.user.id, post=post.id_post).first()
+        post = get_object_or_404(Post, slug=slug)
+        reaction_find = get_all_reactions(request.user.id, post.id_post).first()
 
         if reaction_find:
             reaction_find.delete()
@@ -163,4 +172,4 @@ def like_post_view(request, pk:int):
         
         post.save()
 
-        return HttpResponseRedirect(reverse("post_detail", args=[post.slug]))
+        return HttpResponseRedirect(reverse("post_detail", args=[slug]))
