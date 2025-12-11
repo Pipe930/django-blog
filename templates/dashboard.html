@@ -29,8 +29,18 @@
     </a>
 
     <a href="{% url 'list_posts' %}" class="{% if request.resolver_match.url_name == 'list_posts' %}active{% endif %}">
-        <i class="fa-solid fa-file-lines"></i>
+        <i class="fa-brands fa-blogger-b"></i>
         Publicaciones
+    </a>
+
+    <a href="{% url 'list_categories' %}" class="{% if request.resolver_match.url_name == 'list_categories' %}active{% endif %}">
+        <i class="fa-solid fa-bookmark"></i>
+        Categorias
+    </a>
+
+    <a href="{% url 'list_tags' %}" class="{% if request.resolver_match.url_name == 'list_tags' %}active{% endif %}">
+        <i class="fa-solid fa-tag"></i>
+        Etiquetas
     </a>
 
 </aside>

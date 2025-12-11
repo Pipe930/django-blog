@@ -31,7 +31,10 @@ class Category(models.Model):
         return self.name
     
     def save(self, *args, **kwargs):
-        if not self.slug:
+
+        old = self.__class__.objects.filter(pk=self.pk).first()
+        
+        if not self.slug or old.name != self.name:
             self.slug = slugify(self.name)
         return super().save(*args, **kwargs)
     
@@ -50,7 +53,10 @@ class Tag(models.Model):
         return self.name
     
     def save(self, *args, **kwargs):
-        if not self.slug:
+
+        old = self.__class__.objects.filter(pk=self.pk).first()
+
+        if not self.slug or old.name != self.name:
             self.slug = slugify(self.name)
         return super().save(*args, **kwargs)
 
@@ -80,7 +86,10 @@ class Post(BaseModel, SoftDeleteModel):
         return self.title
     
     def save(self, *args, **kwargs):
-        if not self.slug:
+
+        old = self.__class__.objects.filter(pk=self.pk).first()
+
+        if not self.slug or old.title != self.title:
             uuid_str = str(uuid4())[:16]
             self.slug = slugify(f"{self.title}-{uuid_str}")
         super().save(*args, **kwargs)

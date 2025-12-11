@@ -1,0 +1,103 @@
+{% extends 'dashboard.html' %}
+
+{% load static %}
+
+{% block content_main %}
+
+<div class="container-table">
+
+    <div class="d-flex justify-content-between align-items-center py-3">
+        <h2>Lista Etiquetas</h2>
+        <a href="{% url 'create_tag' %}" class="btn btn-success">Crear Etiqueta</a>
+    </div>
+    <form method="get" class="mb-4 input-group align-items-center">
+        <input type="search" name="search" class="form-control" placeholder="Buscar..." value="{{ request.GET.search }}">
+        <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+    </form>
+
+    <table class="table table-bordered table-striped table-hover">
+        <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tag in list_tags %}
+            <tr>
+                <th scope="row">{{tag.id_tag}}</th>
+                <td>{{tag.name}}</td>
+                <td>
+                    <a class="btn btn-primary btn-sm" href="{% url 'update_tag' tag.id_tag %}">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">
+                    <p class="text-center p-3">No tenemos etiquetas registradas</p>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="7">
+                    <ul class="pagination justify-content-center mb-0">
+                        {% if page_obj.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">
+                                    <span aria-hidden="true">
+                                    <i class="fa-solid fa-angle-left"></i>
+                                    </span>
+                                </a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled">
+                                <span aria-hidden="true" class="page-link">
+                                <i class="fa-solid fa-angle-left"></i>
+                                </span>
+                            </li>
+                        {% endif %}
+
+                        {% for num in paginator.page_range %}
+                            {% if num == page_obj.number %}
+                                <li class="page-item active">
+                                    <span class="page-link">{{ num }}</span>
+                                </li>
+                            {% else %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ num }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">
+                                        {{ num }}
+                                    </a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">
+                                    <span aria-hidden="true">
+                                    <i class="fa-solid fa-angle-right"></i>
+                                    </span>
+                                </a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled">
+                                <span aria-hidden="true" class="page-link">
+                                <i class="fa-solid fa-angle-right"></i>
+                                </span>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+{% endblock %}
