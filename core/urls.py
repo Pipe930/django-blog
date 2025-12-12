@@ -8,7 +8,8 @@ from apps.authusers.views import ProfileView, UpdateProfileView
 adminUrls = [
     path("dashboard", TemplateView.as_view(template_name="dashboard.html"), name="dashboard"),
     path("users/", include("apps.users.urls")),
-    path("posts/", include("apps.posts.urls"))
+    path("posts/", include("apps.posts.urls")),
+    path("", include("apps.taxonomy.urls"))
 ]
 
 urlpatterns = [

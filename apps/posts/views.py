@@ -1,12 +1,13 @@
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
-from .models import Post, Tag, Category, Reaction, PostViews
+from .models import Post, Reaction, PostViews
+from apps.taxonomy.models import Tag, Category
 from django.db.models import Model
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.utils.decorators import method_decorator
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
-from .forms import CreatePostForm, CreateCommentForm, CreateCategoryForm, CreateTagForm
+from .forms import CreatePostForm, CreateCommentForm
 from django.urls import reverse_lazy, reverse
 import sweetify
 import json
@@ -16,80 +17,6 @@ def get_all_value_list(model: Model):
 
 def get_all_reactions(id_user:int, id_post:int):
     return Reaction.objects.filter(user=id_user, post=id_post)
-
-class ListTagsView(ListView):
-    model = Tag
-    template_name = "tags/list_tags.html"
-    context_object_name = "list_tags"
-    queryset = Tag.objects.all().order_by("name")
-    paginate_by = 10
-
-    def get_queryset(self):
-        queryset = self.queryset
-        search = self.request.GET.get("search")
-
-        if search:
-            queryset = queryset.filter(name__icontains=search)
-
-        return queryset
-
-class CreateTagView(CreateView):
-    model = Tag
-    template_name = "tags/create_tag.html"
-    form_class = CreateTagForm
-    success_url = reverse_lazy("list_tags")
-
-    def form_valid(self, form):
-        sweetify.success(self.request, 'Etiqueta creada con exito!', persistent='Cerrar')
-        return super().form_valid(form)
-    
-class UpdateTagView(UpdateView):
-    model = Tag
-    template_name = "tags/update_tag.html"
-    form_class = CreateTagForm
-    success_url = reverse_lazy("list_tags")
-
-    def form_valid(self, form):
-        sweetify.success(self.request, 'Etiqueta actualizada con exito!', persistent='Cerrar')
-        return super().form_valid(form)
-
-class ListCategoriesView(ListView):
-    model = Category
-    template_name = "categories/list_categories.html"
-    context_object_name = "list_categories"
-    queryset = Category.objects.all().order_by("name")
-    paginate_by = 10
-
-    def get_queryset(self):
-        queryset = self.queryset
-        search = self.request.GET.get("search")
-
-        if search:
-            queryset = queryset.filter(name__icontains=search)
-
-        return queryset
-
-class CreateCategoryView(CreateView):
-
-    model = Category
-    template_name = "categories/create_category.html"
-    form_class = CreateCategoryForm
-    success_url = reverse_lazy("list_categories")
-
-    def form_valid(self, form):
-        sweetify.success(self.request, 'Categoria creada con exito!', persistent='Cerrar')
-        return super().form_valid(form)
-
-class UpdateCategoryView(UpdateView):
-
-    model = Category
-    template_name = "categories/update_category.html"
-    form_class = CreateCategoryForm
-    success_url = reverse_lazy("list_categories")
-
-    def form_valid(self, form):
-        sweetify.success(self.request, 'Categoria actualizada con exito!', persistent='Cerrar')
-        return super().form_valid(form)
 
 class ListPostsView(ListView):
     model = Post
