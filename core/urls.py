@@ -10,7 +10,7 @@ adminUrls = [
     path("users/", include("apps.users.urls")),
     path("posts/", include("apps.posts.urls")),
     path("", include("apps.taxonomy.urls")),
-    path("roles", include("apps.roles.urls"))
+    path("roles/", include("apps.roles.urls"))
 ]
 
 urlpatterns = [

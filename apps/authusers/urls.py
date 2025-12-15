@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import SignInView, SignUpView, LogoutView, ForgotPasswordView, ResetPasswordConfirmView, ChangePasswordView
+from .views import SignInView, SignUpView, LogoutView, ForgotPasswordView, ResetPasswordConfirmView, ChangePasswordView, DeleteAccountView
 
 urlpatterns = [
     path("login", SignInView.as_view(), name="login"),
@@ -7,5 +7,6 @@ urlpatterns = [
     path("register", SignUpView.as_view(), name="register"),
     path("forgot-password", ForgotPasswordView.as_view(), name="forgot_password"),
     path("reset-password/<uidb64>/<token>", ResetPasswordConfirmView.as_view(), name="reset_password_confirm"),
-    path("change-password", ChangePasswordView.as_view(), name="change_password")
+    path("change-password", ChangePasswordView.as_view(), name="change_password"),
+    path("delete/account/<int:pk>", DeleteAccountView.as_view(), name="delete_account")
 ]

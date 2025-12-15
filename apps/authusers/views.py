@@ -2,7 +2,7 @@ from django.contrib.auth import authenticate, login, logout, get_user_model
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.forms import PasswordResetForm
 from django.http import HttpResponseRedirect, Http404
-from django.views.generic import FormView, RedirectView, CreateView, DetailView, UpdateView
+from django.views.generic import FormView, RedirectView, CreateView, DetailView, UpdateView, DeleteView
 from apps.users.forms import CreateUserForm
 from .forms import AuthenticationForm, ResetPasswordForm, ChangePasswordForm, UpdateProfileForm
 from django.urls import reverse_lazy
@@ -171,3 +171,24 @@ class UpdateProfileView(LoginRequiredMixin, UpdateView):
     def form_valid(self, form):
         sweetify.success(self.request, title="Perfil Actualizado", text="Tu perfil a sido actualizado con exito.", persistent='Cerrar')
         return super().form_valid(form)
+    
+class DeleteAccountView(LoginRequiredMixin, DeleteView):
+    model = User
+    success_url = reverse_lazy("home")
+
+    def post(self, request, *args, **kwargs):
+
+        user = self.get_object()
+        password_form = request.POST.get("password_delete")
+
+        if not user.check_password(password_form):
+            sweetify.error(request, title="Error", text="La contraseña ingresada es incorrecta", persistent='Cerrar')
+            return HttpResponseRedirect(reverse_lazy("profile"))
+        
+        user.status = User.StatusUserChoice.inactive
+        user.save()
+        user.soft_delete()
+        logout(request)
+        sweetify.success(request, title="Cuenta Eliminada", text="Tu cuenta a sido eliminada con exito.", persistent='Cerrar')
+
+        return HttpResponseRedirect(self.success_url)

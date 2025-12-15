@@ -27,7 +27,7 @@
 
                     {% if post.thumbnail %}
                     <div class="post-hero mb-3">
-                        <img src="http://localhost:8000/media/{{ post.thumbnail }}" alt="{{ post.title }}"
+                        <img src="{{ post.thumbnail.url }}" alt="{{ post.title }}"
                             class="img-fluid rounded">
                     </div>
                     {% endif %}

@@ -25,7 +25,7 @@ class ListPostsView(ListView):
     paginate_by = 10
 
     def get_queryset(self):
-        queryset = Post.objects.all().order_by("-created_at")
+        queryset = self.model.objects.all().order_by("-created_at")
         search = self.request.GET.get("search")
 
         if search:
@@ -79,7 +79,7 @@ class UpdatePostView(UpdateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         tags = list(get_all_value_list(Tag))
-        tags_selected = list(self.object.tags.all().values_list('name', flat=True))
+        tags_selected = list(self.get_object().tags.all().values_list('name', flat=True))
 
         context.update({
             'tags': json.dumps(tags),
@@ -108,7 +108,6 @@ class UpdatePostView(UpdateView):
 class DeletePostView(DeleteView):
 
     model = Post
-    template_name = "posts/confirm_delete_post.html"
     success_url = reverse_lazy("list_posts")
 
     def post(self, request, pk:int):

@@ -71,4 +71,17 @@ class UpdateRoleView(UpdateView):
         sweetify.success(self.request, 'Rol actualizado con exito!', persistent='Cerrar')
         return HttpResponseRedirect(self.success_url)
 
+class DeleteRoleView(DeleteView):
+
+    model = Role
+    success_url = reverse_lazy("list_roles")
+
+    def post(self, request, *args, **kwargs):
+
+        role = self.get_object()
+        role.permissions.clear()
+        role.delete()
+
+        sweetify.success(request, 'Rol eliminado con exito', persistent='Cerrar')
+        return HttpResponseRedirect(self.success_url)
 
