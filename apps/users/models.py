@@ -2,6 +2,7 @@ from django.db import models
 from django.contrib.auth.models import BaseUserManager, AbstractBaseUser
 from apps.common.models import BaseModel, SoftDeleteModel
 from apps.common.managers import SoftDeleteManager
+from apps.roles.models import Role
 
 class UserManager(SoftDeleteManager, BaseUserManager):
 
@@ -38,6 +39,7 @@ class User(AbstractBaseUser, BaseModel, SoftDeleteModel):
     status = models.CharField(max_length=20, choices=StatusUserChoice.choices, default=StatusUserChoice.active)
     banned_until = models.DateTimeField(null=True, blank=True)
     biography = models.TextField(blank=True, null=True)
+    roles = models.ManyToManyField(Role, related_name="roles")
     objects = UserManager()
     all_objects = models.Manager()
 

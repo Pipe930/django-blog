@@ -61,6 +61,7 @@ class Reaction(models.Model):
         db_table = 'reaction'
         verbose_name = 'Reaction'
         verbose_name_plural = 'Reactions'
+        unique_together = ('user', 'post')
 
 class Comment(BaseModel, SoftDeleteModel):
 
@@ -87,3 +88,4 @@ class PostViews(models.Model):
         db_table = 'post_views'
         verbose_name = 'PostViews'
         verbose_name_plural = 'PostViews'
+        unique_together = ('user', 'post')

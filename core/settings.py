@@ -28,7 +28,8 @@ LOCAL_APPS = [
     'apps.common.apps.CommonConfig',
     'apps.authusers.apps.AuthusersConfig',
     'apps.posts.apps.PostsConfig',
-    'apps.taxonomy.apps.TaxonomyConfig'
+    'apps.taxonomy.apps.TaxonomyConfig',
+    'apps.roles.apps.RolesConfig'
 ]
 
 THIRD_APPS = [

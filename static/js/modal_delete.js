@@ -1,12 +1,15 @@
 document.addEventListener("DOMContentLoaded", () => {
   const confirmModal = document.getElementById("confirmDeleteModal");
   const deleteForm = document.getElementById("form-confirm-delete");
-  const form = document.getElementById("form-confirm-delete");
+  const actionForm = deleteForm.getAttribute("action");
 
   confirmModal.addEventListener("show.bs.modal", (event) => {
     const button = event.relatedTarget;
-    const url =
-      form.getAttribute("action") + button.getAttribute("data-user-id");
+    url = actionForm + button.getAttribute("data-user-id");
     deleteForm.setAttribute("action", url);
+  });
+
+  confirmModal.addEventListener("hidden.bs.modal", () => {
+    deleteForm.setAttribute("action", actionForm);
   });
 });

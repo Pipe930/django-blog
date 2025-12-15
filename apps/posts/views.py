@@ -20,7 +20,7 @@ def get_all_reactions(id_user:int, id_post:int):
 
 class ListPostsView(ListView):
     model = Post
-    template_name = "posts/posts_list.html"
+    template_name = "posts/list_posts.html"
     context_object_name = "list_posts"
     paginate_by = 10
 

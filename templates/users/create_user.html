@@ -1,5 +1,11 @@
 {% extends 'dashboard.html' %}
 
+{% load static %}
+
+{% block css_dashboard %}
+<link rel="stylesheet" href="{% static 'css/dual_listbox.css' %}">
+{% endblock css_dashboard %}
+
 {% block content_main %}
 
 <div class="pt-3">
@@ -98,6 +104,49 @@
             {% endif %}
         </div>
 
+        <div class="mb-4">
+            <div class="dual-listbox">
+    
+                <div class="listbox-container listbox-roles-aviables">
+                    <div class="listbox-title">Roles disponibles</div>
+                    <ul id="availableList" class="listbox">
+                        {% for role in roles %}
+                            <li data-id="{{ role.id_role }}">{{ role.name }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+    
+                <div class="dual-buttons">
+                    
+                    <button id="btnAddAll" class="btn btn-primary" type="button">
+                        <i class="fa-solid fa-angles-right fa-lg"></i>
+                    </button>
+
+                    <button id="btnAdd" class="btn btn-secondary disabled" type="button">
+                        <i class="fa-solid fa-angle-right"></i>
+                    </button>
+                    
+                    <button id="btnRemove" class="btn btn-secondary disabled" type="button">
+                        <i class="fa-solid fa-angle-left"></i>
+                    </button>
+
+                    <button id="btnRemoveAll" class="btn btn-primary" type="button">
+                        <i class="fa-solid fa-angles-left fa-lg"></i>
+                    </button>
+                </div>
+    
+                <div class="listbox-container listbox-roles-selected">
+                    <div class="listbox-title">Roles del usuario</div>
+                    <ul id="userList" class="listbox">
+
+                    </ul>
+                </div>
+    
+            </div>
+    
+            <input type="hidden" name="role_ids" id="roleIds">
+        </div>
+
         {% if form.non_field_errors %}
             <div class="alert alert-danger">
                 {% for error in form.non_field_errors %}
@@ -110,4 +159,8 @@
     </form>
 </div>
 
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/dual_listbox.js' %}"></script>
 {% endblock %}

@@ -43,6 +43,11 @@
         Etiquetas
     </a>
 
+    <a href="{% url 'list_roles' %}" class="{% if request.resolver_match.url_name == 'list_roles' %}active{% endif %}">
+        <i class="fa-solid fa-user-shield"></i>
+        Roles & Permisos
+    </a>
+
 </aside>
 
 <!-- Contenido principal -->

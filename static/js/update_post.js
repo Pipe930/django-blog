@@ -70,7 +70,6 @@ document.addEventListener("DOMContentLoaded", () => {
     renderTagsList(tagSearch.value);
   });
 
-  // 👉 Inicializar correctamente en UPDATE
   renderSelectedTags();
   renderTagsList();
 });
