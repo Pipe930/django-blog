@@ -1,6 +1,7 @@
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
 from .models import Post, Reaction, PostViews
 from apps.taxonomy.models import Tag, Category
+from apps.roles.mixin import PermissionValidMixin
 from django.db.models import Model
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404
@@ -18,11 +19,12 @@ def get_all_value_list(model: Model):
 def get_all_reactions(id_user:int, id_post:int):
     return Reaction.objects.filter(user=id_user, post=id_post)
 
-class ListPostsView(ListView):
+class ListPostsView(PermissionValidMixin, ListView):
     model = Post
     template_name = "posts/list_posts.html"
     context_object_name = "list_posts"
     paginate_by = 10
+    permission_codename = ("view_post",)
 
     def get_queryset(self):
         queryset = self.model.objects.all().order_by("-created_at")
@@ -36,11 +38,12 @@ class ListPostsView(ListView):
 
         return queryset
     
-class CreatePostView(CreateView):
+class CreatePostView(PermissionValidMixin, CreateView):
     model = Post
     form_class = CreatePostForm
     template_name = "posts/create_post.html"
     success_url = reverse_lazy("list_posts")
+    permission_codename = ("add_post",)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -69,12 +72,13 @@ class CreatePostView(CreateView):
         return HttpResponseRedirect(self.success_url)
     
 
-class UpdatePostView(UpdateView):
+class UpdatePostView(PermissionValidMixin, UpdateView):
 
     model = Post
     form_class = CreatePostForm
     template_name = "posts/update_post.html"
     success_url = reverse_lazy("list_posts")
+    permission_codename = ("change_post",)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -105,10 +109,11 @@ class UpdatePostView(UpdateView):
         sweetify.success(self.request, 'Publicación actualizada con exito!', persistent='Cerrar')
         return HttpResponseRedirect(self.success_url)
     
-class DeletePostView(DeleteView):
+class DeletePostView(PermissionValidMixin, DeleteView):
 
     model = Post
     success_url = reverse_lazy("list_posts")
+    permission_codename = ("delete_post",)
 
     def post(self, request, pk:int):
 

@@ -4,6 +4,7 @@ from django.contrib.auth.forms import PasswordResetForm
 from django.http import HttpResponseRedirect, Http404
 from django.views.generic import FormView, RedirectView, CreateView, DetailView, UpdateView, DeleteView
 from apps.users.forms import CreateUserForm
+from apps.roles.models import Role
 from .forms import AuthenticationForm, ResetPasswordForm, ChangePasswordForm, UpdateProfileForm
 from django.urls import reverse_lazy
 from django.template.loader import render_to_string
@@ -21,6 +22,13 @@ class SignInView(FormView):
     template_name = "auth/sign-in.html"
     success_url = reverse_lazy("home")
 
+    def get_success_url(self, user):
+
+        if user.roles.filter(name__iexact="admin").exists() or user.roles.filter(name__iexact="staff").exists():
+            return reverse_lazy("dashboard")
+
+        return self.success_url
+
     def form_valid(self, form):
         username = form.cleaned_data["username"]
         password = form.cleaned_data["password"]
@@ -36,7 +44,7 @@ class SignInView(FormView):
 
         login(self.request, user_valid)
         sweetify.success(self.request, title="Usuario Autenticado", text=f"Usuario autenticado con exito bienvenido {user_valid.username}", persistent='Cerrar')
-        return HttpResponseRedirect(self.success_url)
+        return HttpResponseRedirect(self.get_success_url(user_valid))
 
 class SignUpView(CreateView):
     model = User
@@ -46,7 +54,10 @@ class SignUpView(CreateView):
 
     def form_valid(self, form):
         del form.cleaned_data["re_password"]
-        self.model.objects.create_user(**form.cleaned_data)
+        new_user = self.model.objects.create_user(**form.cleaned_data)
+        role = Role.objects.filter(name="USER")
+        new_user.roles.add(role)
+        new_user.save()
         sweetify.success(self.request, "Usuario registrado con exito", persistent='Cerrar')
         return HttpResponseRedirect(self.success_url)
     

@@ -10,7 +10,7 @@ Env.read_env(join(BASE_DIR, '.env'))
 
 SECRET_KEY = env("SECRET_KEY")
 
-DEBUG = bool(env("DEBUG"))
+DEBUG = True
 
 ALLOWED_HOSTS = []
 
