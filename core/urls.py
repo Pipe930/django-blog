@@ -21,4 +21,7 @@ urlpatterns = [
     path("profile", ProfileView.as_view(), name="profile"),
     path("update-profile/<str:username>", UpdateProfileView.as_view(), name="update_profile"),
     path("ckeditor5/", include('django_ckeditor_5.urls')),
-] + static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)
+]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)
