@@ -10,9 +10,9 @@ Env.read_env(join(BASE_DIR, '.env'))
 
 SECRET_KEY = env("SECRET_KEY")
 
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
 BASE_APPS = [
     'django.contrib.auth',
@@ -129,7 +129,7 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 STATICFILES_DIRS = [
-    join(BASE_DIR, 'static')
+    join(BASE_DIR, 'static/')
 ]
 
 MEDIA_URL = '/media/'

@@ -14,14 +14,11 @@ adminUrls = [
 ]
 
 urlpatterns = [
-    path("", TemplateView.as_view(template_name="index.html"), name="home"),
+    path("", include("apps.common.urls")),
     path("admin/", include(adminUrls)),
     path("auth/", include("apps.authusers.urls")),
     path("posts/", include(urlspublics)),
     path("profile", ProfileView.as_view(), name="profile"),
     path("update-profile/<str:username>", UpdateProfileView.as_view(), name="update_profile"),
     path("ckeditor5/", include('django_ckeditor_5.urls')),
-]
-
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)
+] + static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)

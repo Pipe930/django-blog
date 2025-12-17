@@ -1,0 +1,101 @@
+{% extends "main.html" %}
+
+{% block title %}clon4chan | Sobre el Blog{% endblock %}
+
+{% block content %}
+
+{% include 'navbar.html' %}
+
+<div class="container py-5">
+
+    <!-- Header -->
+    <div class="row mb-5">
+        <div class="col text-center">
+            <h1 class="fw-bold">Sobre este Blog</h1>
+            <p class="text-muted mt-3">
+                Un espacio para compartir ideas, conocimientos y experiencias.
+            </p>
+        </div>
+    </div>
+
+    <!-- About section -->
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6 mb-4 mb-md-0">
+            <img
+                src="https://picsum.photos/200"
+                alt="Sobre el blog"
+                class="img-fluid rounded shadow-sm"
+            >
+        </div>
+        <div class="col-md-6">
+            <h2 class="fw-semibold mb-3">¿Qué encontrarás aquí?</h2>
+            <p>
+                Este blog nace con la idea de crear una comunidad donde se
+                compartan artículos, tutoriales y reflexiones sobre distintos
+                temas de interés.
+            </p>
+            <p>
+                El contenido está pensado tanto para principiantes como para
+                personas con experiencia que quieran profundizar o debatir
+                ideas.
+            </p>
+        </div>
+    </div>
+
+    <!-- Values / Features -->
+    <div class="row text-center mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title fw-semibold">Contenido de calidad</h5>
+                    <p class="card-text text-muted">
+                        Artículos bien estructurados, claros y enfocados en
+                        aportar valor real.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title fw-semibold">Comunidad</h5>
+                    <p class="card-text text-muted">
+                        Un espacio abierto al diálogo, los comentarios y el
+                        intercambio de ideas.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title fw-semibold">Aprendizaje continuo</h5>
+                    <p class="card-text text-muted">
+                        Siempre explorando nuevos temas y mejorando el contenido
+                        publicado.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Author / Team -->
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <h2 class="fw-semibold mb-3">¿Quién está detrás?</h2>
+            <p class="text-muted mb-4">
+                Este blog es desarrollado y mantenido por personas apasionadas
+                por compartir conocimiento y aprender cada día.
+            </p>
+            <a href="{% url 'home' %}" class="btn btn-primary">
+                Volver al inicio
+            </a>
+        </div>
+    </div>
+
+</div>
+
+{% include 'footer.html' %}
+{% endblock %}
