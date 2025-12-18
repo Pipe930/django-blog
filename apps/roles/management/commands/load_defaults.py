@@ -7,8 +7,9 @@ class Command(BaseCommand):
     def handle(self, *args, **kwargs):
         default_roles = [
             {"name": "ADMIN", "description": "Administrador del sistema"},
-            {"name": "STAFF", "description": "Modera el contenido del sitio"},
+            {"name": "STAFF", "description": "Modera y controla el contenido del sitio"},
             {"name": "USER", "description": "Usuario por defecto"},
+            {"name": "PUBLISHER", "description": "Administra y crea las publicacion o contenido del sitio"},
         ]
 
         for role_data in default_roles:

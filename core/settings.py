@@ -63,6 +63,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'core.context_processors.permissions_context'
             ],
         },
     },
@@ -156,7 +157,7 @@ CKEDITOR_5_CONFIGS = {
         ],
         'toolbar': {
             'items': ('heading', '|', 'outdent', 'indent', '|', 'bold', 'italic', 'link', 'underline', 'strikethrough',
-                    'highlight', '|', 'sourceEditing', 'insertImage', 'bulletedList', 'numberedList', 'todoList',  'blockQuote', 
+                    'highlight', '|', 'bulletedList', 'numberedList', 'todoList',  'blockQuote', 
                     '|', 'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor',  'mediaEmbed', 'removeFormat', 'insertTable'),
             'shouldNotGroupWhenFull': 'true'
         },

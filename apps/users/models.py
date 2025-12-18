@@ -43,6 +43,18 @@ class User(AbstractBaseUser, BaseModel, SoftDeleteModel):
     objects = UserManager()
     all_objects = models.Manager()
 
+    @property
+    def is_admin(self):
+        return self.roles.filter(name="ADMIN").exists()
+    
+    @property
+    def is_staff(self):
+        return self.roles.filter(name="STAFF").exists()
+    
+    @property
+    def is_publisher(self):
+        return self.roles.filter(name="PUBLISHER").exists()
+
     class Meta:
         db_table = "user"
         verbose_name = "user"

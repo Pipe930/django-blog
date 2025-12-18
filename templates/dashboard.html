@@ -23,30 +23,40 @@
         Dashboard
     </a>
 
+    {% if "view_user" in user_permissions %}
     <a href="{% url 'list_users' %}" class="{% if request.resolver_match.url_name == 'list_users' %}active{% endif %}">
         <i class="fa-solid fa-users"></i>
         Usuarios
     </a>
+    {% endif %}
 
+    {% if "view_post" in user_permissions %}
     <a href="{% url 'list_posts' %}" class="{% if request.resolver_match.url_name == 'list_posts' %}active{% endif %}">
         <i class="fa-brands fa-blogger-b"></i>
         Publicaciones
     </a>
+    {% endif %}
 
+    {% if "view_category" in user_permissions %}
     <a href="{% url 'list_categories' %}" class="{% if request.resolver_match.url_name == 'list_categories' %}active{% endif %}">
         <i class="fa-solid fa-bookmark"></i>
         Categorias
     </a>
+    {% endif %}
 
+    {% if "view_tag" in user_permissions %}
     <a href="{% url 'list_tags' %}" class="{% if request.resolver_match.url_name == 'list_tags' %}active{% endif %}">
         <i class="fa-solid fa-tag"></i>
         Etiquetas
     </a>
+    {% endif %}
 
-    <a href="{% url 'list_roles' %}" class="{% if request.resolver_match.url_name == 'list_roles' %}active{% endif %}">
+    {% if "view_role" in user_permissions or "view_permission" in user_permissions %}
+    <a href="{% url 'list_roles_permissions' %}" class="{% if request.resolver_match.url_name == 'list_roles_permissions' %}active{% endif %}">
         <i class="fa-solid fa-user-shield"></i>
         Roles & Permisos
     </a>
+    {% endif %}
 
 </aside>
 
@@ -58,8 +68,13 @@
                 <i class="fa-solid fa-bars fa-xl"></i>
             </button>
         </div>
-        <div>
-            <i class="fa-solid fa-circle-user fa-2xl"></i>
+        <div class="d-flex align-items-center">
+            <a href="{% url 'home' %}" class="btn btn-secondary">
+                Volver al Sitio
+            </a>
+            <div >
+                <i class="fa-solid fa-circle-user fa-2xl"></i>
+            </div>
         </div>
     </header>
 
@@ -73,7 +88,7 @@
                 <div class="card shadow-sm">
                     <div class="card-body">
                         <h5>Total Posts</h5>
-                        <h3>40</h3>
+                        <h3>{{posts_count}}</h3>
                     </div>
                 </div>
             </div>
@@ -83,7 +98,7 @@
                 <div class="card shadow-sm">
                     <div class="card-body">
                         <h5>Comentarios</h5>
-                        <h3>500</h3>
+                        <h3>{{comments_count}}</h3>
                     </div>
                 </div>
             </div>
@@ -93,7 +108,7 @@
                 <div class="card shadow-sm">
                     <div class="card-body">
                         <h5>Usuarios</h5>
-                        <h3>100</h3>
+                        <h3>{{users_count}}</h3>
                     </div>
                 </div>
             </div>
@@ -124,7 +139,20 @@
                     </thead>
 
                     <tbody>
-
+                        {% for post in posts %}
+                        <tr>
+                            <td>{{post.title}}</td>
+                            <td>{{post.author}}</td>
+                            <td>{{post.created_at}}</td>
+                            <td>
+                                {% if post.published %}
+                                    <span class="text-success">Publicado</span>
+                                {% else %}
+                                    <span class="text-danger">No Publicado</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
                     </tbody>
                 </table>
             </div>

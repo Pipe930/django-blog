@@ -1,20 +1,21 @@
 from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import path, include
-from django.views.generic import TemplateView
 from apps.posts.urls import urlspublics
 from apps.authusers.views import ProfileView, UpdateProfileView
+from .views import HomeView, AboutView, DashboardView
 
 adminUrls = [
-    path("dashboard", TemplateView.as_view(template_name="dashboard.html"), name="dashboard"),
+    path("dashboard", DashboardView.as_view(), name="dashboard"),
     path("users/", include("apps.users.urls")),
     path("posts/", include("apps.posts.urls")),
     path("", include("apps.taxonomy.urls")),
-    path("roles/", include("apps.roles.urls"))
+    path("roles-permissions/", include("apps.roles.urls"))
 ]
 
 urlpatterns = [
-    path("", include("apps.common.urls")),
+    path("", HomeView.as_view(), name="home"),
+    path("about", AboutView.as_view(), name="about"),
     path("admin/", include(adminUrls)),
     path("auth/", include("apps.authusers.urls")),
     path("posts/", include(urlspublics)),

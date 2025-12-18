@@ -1,0 +1,304 @@
+{% extends 'dashboard.html' %}
+
+{% load static %}
+
+{% block content_main %}
+
+<div class="mt-4">
+
+    <h2 class="mb-4">Roles y Permisos</h2>
+
+    <!-- Menú -->
+	<div class="p-4 bg-white mb-3 rounded-2 border">
+		<ul class="nav nav-pills nav-fill gap-4">
+			{% if "view_role" in user_permissions %}
+			<li class="nav-item">
+				<a class="nav-link {% if active_tab == 'roles' %}active{% endif %}"
+				href="?tab=roles">
+					Roles
+				</a>
+			</li>
+			{% endif %}
+			{% if "view_permission" in user_permissions %}
+			<li class="nav-item">
+				<a class="nav-link {% if active_tab == 'permissions' %}active{% endif %}"
+				href="?tab=permissions">
+					Permisos
+				</a>
+			</li>
+			{% endif %}
+		</ul>
+	</div>
+
+    <!-- Tabla Roles -->
+    {% if active_tab == "roles" and "view_role" in user_permissions %}
+        <div class="card">
+            <div class="card-body">
+				<div class="container-table">
+
+					<div class="d-flex justify-content-between align-items-center py-3">
+						<h2>Lista Roles</h2>
+						{% if "add_role" in user_permissions %}
+						<a href="{% url 'create_role' %}" class="btn btn-success">Crear Rol</a>
+						{% endif %}
+					</div>
+					<form method="get" class="mb-4 input-group align-items-center">
+						<input type="search" name="search" class="form-control" placeholder="Buscar..." value="{{ request.GET.search }}">
+						<button type="submit" class="btn btn-primary">
+							<i class="fa-solid fa-magnifying-glass"></i>
+						</button>
+					</form>
+
+					<table class="table table-bordered table-striped table-hover">
+						<thead>
+							<tr>
+								<th scope="col">ID</th>
+								<th scope="col">Nombre</th>
+								<th scope="col">Descripcion</th>
+								{% if "change_role" in user_permissions or "delete_role" in user_permissions %}
+								<th scope="col">Acciones</th>
+								{% endif %}
+							</tr>
+						</thead>
+						<tbody>
+							{% for role in list_roles %}
+							<tr>
+								<th scope="row">{{role.id_role}}</th>
+								<td>{{role.name}}</td>
+								<td>{{role.description}}</td>
+								{% if "change_role" in user_permissions or "delete_role" in user_permissions %}
+								<td class="text-center">
+									{% if "delete_role" in user_permissions %}
+									<button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal"
+										data-bs-target="#confirmDeleteModal" data-user-id="{{ role.id_role }}" id="btnModalDelete">
+										<i class="fa-solid fa-trash"></i>
+									</button>
+									{% endif %}
+									{% if "change_role" in user_permissions %}
+									<a class="btn btn-primary btn-sm" href="{% url 'update_role' role.id_role %}">
+										<i class="fa-solid fa-pen-to-square"></i>
+									</a>
+									{% endif %}
+								</td>
+								{% endif %}
+							</tr>
+							{% empty %}
+							<tr>
+								<td colspan="7">
+									<p class="text-center p-3">No tenemos roles registrados</p>
+								</td>
+							</tr>
+							{% endfor %}
+						</tbody>
+						<tfoot>
+							<tr>
+								<td colspan="7">
+									<nav>
+										<ul class="pagination justify-content-center">
+	
+											{% if list_roles.has_previous %}
+											<li class="page-item">
+												<a class="page-link"
+												href="?tab={{ active_tab }}&roles_page={{ list_roles.previous_page_number }}">
+													<i class="fa-solid fa-angle-left"></i>
+												</a>
+											</li>
+											{% else %}
+											<li class="page-item disabled">
+												<span aria-hidden="true" class="page-link">
+												<i class="fa-solid fa-angle-left"></i>
+												</span>
+											</li>
+											{% endif %}
+	
+											{% for num in list_roles.paginator.page_range %}
+												{% if num == list_roles.number %}
+													<li class="page-item active">
+														<span class="page-link">{{ num }}</span>
+													</li>
+												{% else %}
+													<li class="page-item">
+														<a class="page-link"
+														href="?tab={{ active_tab }}&roles_page={{ num }}">
+															{{ num }}
+														</a>
+													</li>
+												{% endif %}
+											{% endfor %}
+	
+											{% if list_roles.has_next %}
+											<li class="page-item">
+												<a class="page-link"
+												href="?tab={{ active_tab }}&roles_page={{ list_roles.next_page_number }}">
+													Siguiente
+												</a>
+											</li>
+											{% else %}
+											<li class="page-item disabled">
+												<span aria-hidden="true" class="page-link">
+												<i class="fa-solid fa-angle-right"></i>
+												</span>
+											</li>
+											{% endif %}
+										</ul>
+									</nav>
+								</td>
+							</tr>
+						</tfoot>
+					</table>
+				</div>
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Tabla Permisos -->
+    {% if active_tab == "permissions" and "view_permission" in user_permissions %}
+        <div class="card">
+            <div class="card-body">
+				<div class="container-table">
+
+					<div class="d-flex justify-content-between align-items-center py-3">
+						<h2>Lista Permisos</h2>
+						{% if "add_permission" in user_permissions %}
+						<a href="{% url 'create_permission' %}" class="btn btn-success">Crear Permiso</a>
+						{% endif %}
+					</div>
+					<form method="get" class="mb-4 input-group align-items-center">
+						<input type="search" name="search" class="form-control" placeholder="Buscar..." value="{{ request.GET.search }}">
+						<button type="submit" class="btn btn-primary">
+							<i class="fa-solid fa-magnifying-glass"></i>
+						</button>
+					</form>
+
+					<table class="table table-bordered table-striped table-hover">
+						<thead>
+							<tr>
+								<th scope="col">ID</th>
+								<th scope="col">Nombre</th>
+								<th scope="col">Tipo Contenido</th>
+								<th scope="col">Nombre Codigo</th>
+								{% if "change_permission" in user_permissions or "delete_permission" in user_permissions %}
+								<th scope="col">Acciones</th>
+								{% endif %}
+							</tr>
+						</thead>
+						<tbody>
+							{% for permission in list_permissions %}
+							<tr>
+								<th scope="row">{{permission.id}}</th>
+								<td>{{permission.name}}</td>
+								<td>{{permission.content_type}}</td>
+								<td>{{permission.codename}}</td>
+								{% if "change_permission" in user_permissions or "delete_permission" in user_permissions %}
+								<td class="text-center">
+									<!-- {% if "delete_permission" in user_permissions %}
+									<button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal"
+										data-bs-target="#confirmDeleteModal" data-user-id="{{ permission.id }}" id="btnModalDelete">
+										<i class="fa-solid fa-trash"></i>
+									</button>
+									{% endif %} -->
+									{% if "change_permission" in user_permissions %}
+									<a class="btn btn-primary btn-sm" href="{% url 'update_permission' permission.id %}">
+										<i class="fa-solid fa-pen-to-square"></i>
+									</a>
+									{% endif %}
+								</td>
+								{% endif %}
+							</tr>
+							{% empty %}
+							<tr>
+								<td colspan="7">
+									<p class="text-center p-3">No tenemos permisos registrados</p>
+								</td>
+							</tr>
+							{% endfor %}
+						</tbody>
+						<tfoot>
+							<tr>
+								<td colspan="7">
+									<nav>
+										<ul class="pagination justify-content-center">
+											{% if list_permissions.has_previous %}
+											<li class="page-item">
+												<a class="page-link"
+												href="?tab={{ active_tab }}&perms_page={{ list_permissions.previous_page_number }}">
+													<i class="fa-solid fa-angle-left"></i>
+												</a>
+											</li>
+											{% else %}
+											<li class="page-item disabled">
+												<span aria-hidden="true" class="page-link">
+												<i class="fa-solid fa-angle-left"></i>
+												</span>
+											</li>
+											{% endif %}
+	
+											{% for num in list_permissions.paginator.page_range %}
+												{% if num == list_permissions.number %}
+													<li class="page-item active">
+														<span class="page-link">{{ num }}</span>
+													</li>
+												{% else %}
+													<li class="page-item">
+														<a class="page-link"
+														href="?tab={{ active_tab }}&perms_page={{ num }}">
+															{{ num }}
+														</a>
+													</li>
+												{% endif %}
+											{% endfor %}
+	
+											{% if list_permissions.has_next %}
+											<li class="page-item">
+												<a class="page-link"
+												href="?tab={{ active_tab }}&perms_page={{ list_permissions.next_page_number }}">
+													<span aria-hidden="true">
+													<i class="fa-solid fa-angle-right"></i>
+													</span>
+												</a>
+											</li>
+											{% else %}
+											<li class="page-item disabled">
+												<span aria-hidden="true" class="page-link">
+												<i class="fa-solid fa-angle-right"></i>
+												</span>
+											</li>
+											{% endif %}
+										</ul>
+									</nav>
+								</td>
+							</tr>
+						</tfoot>
+					</table>
+				</div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<div class="modal fade" data-bs-backdrop="static" id="confirmDeleteModal" tabindex="-1"
+	aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h1 class="modal-title fs-5" id="confirmDeleteModalLabel">Eliminar Rol</h1>
+			</div>
+			<div class="modal-body">
+				<b>¿Estás seguro de que deseas eliminar este rol?</b>
+			</div>
+			<div class="modal-footer d-flex justify-content-center">
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+				<form action="/admin/roles/delete/" method="post" id="form-confirm-delete">
+					{% csrf_token %}
+					<button type="submit" class="btn btn-danger">Eliminar</button>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/modal_delete.js' %}"></script>
+{% endblock %}

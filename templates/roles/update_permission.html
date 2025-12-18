@@ -1,0 +1,99 @@
+{% extends 'dashboard.html' %}
+
+{% load static %}
+
+{% block css_dashboard %}
+<link rel="stylesheet" href="{% static 'css/dual_listbox.css' %}">
+{% endblock css_dashboard %}
+
+{% block content_main %}
+
+<div class="pt-3">
+
+    <div class="d-flex align-items-center mb-4">
+        <h2>Actualizar Permiso {{permission.name}}</h2>
+        <a href="{% url 'list_roles_permissions' %}" class="btn btn-warning ms-auto">
+            Volver
+        </a>
+    </div>
+
+    <form action="{% url 'update_permission' permission.id %}" method="post" class="needs-validation" novalidate>
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="id_name" class="form-label">Nombre</label>
+            <input 
+            type="text" 
+            name="{{ form.name.name }}"
+            value="{{ form.name.value }}"
+            id="id_name" 
+            class="form-control {% if form.name.errors %} is-invalid {% endif %}"
+            required
+            >
+            {% if form.name.errors %}
+            <div class="invalid-feedback">
+                {{ form.name.errors.as_text|slice:":-1"|cut:"* " }}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_name" class="form-label">Nombre Codigo</label>
+            <input 
+            type="text" 
+            name="{{ form.codename.name }}" 
+            value="{{ form.codename.value }}"
+            id="id_codename" 
+            class="form-control {% if form.codename.errors %} is-invalid {% endif %}"
+            required
+            >
+            <div id="passwordHelpBlock" class="form-text">
+                El nombre codigo tiene que tener el siguiente formato (ACCION)_(CONTENIDO)
+            </div>
+            {% if form.codename.errors %}
+            <div class="invalid-feedback">
+                {{ form.codename.errors.as_text|slice:":-1"|cut:"* " }}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_content_type" class="form-label">Tipo Contenido</label>
+            <select 
+            class="form-select {% if form.content_type.errors %} is-invalid {% endif %}" 
+            name="{{ form.content_type.name }}"
+            id="id_content_type"
+            required
+            >
+                {% for content_type in form.fields.content_type.queryset %}
+                    {% if content_type.id == form.content_type.value %}
+                    <option value="{{ content_type.id }}" selected>
+                        {{ content_type.name }}
+                    </option>
+                    {% else %}
+                    <option value="{{ content_type.id }}">
+                        {{ content_type.name }}
+                    </option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+            {% if form.content_type.errors %}
+                <div class="invalid-feedback">
+                    {{ form.content_type.errors.as_text|slice:":-1"|cut:"* " }}
+                </div>
+            {% endif %}
+        </div>
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {% for error in form.non_field_errors %}
+                    {{ error }}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary">Actualizar Permiso</button>
+    </form>
+</div>
+
+{% endblock %}

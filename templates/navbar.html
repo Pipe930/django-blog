@@ -16,10 +16,10 @@
                     <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">Nosotros</a>
                 </li>
             </ul>
-            <div class="container__bottons mx-3">
+            <div class="container__bottons mx-3 d-flex align-items-center">
                 {% if request.user.is_authenticated %}
                     <div class="dropdown dropstart">
-                        <button class="btn btn-dark" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <button class="btn btn-dark px-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="fa-solid fa-circle-user fa-2xl text-white"></i>
                         </button>
                         <ul class="dropdown-menu">
@@ -44,6 +44,14 @@
                             </li>
                         </ul>
                     </div>
+                    {% if request.user.is_admin or request.user.is_staff %}
+                        <div class="container-button-admin">
+                            <a href="{% url 'dashboard' %}" class="btn btn-primary ms-3">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                                Admin
+                            </a>
+                        </div>
+                    {% endif %}
                 {% else %}
                     <a class="btn btn-primary" href="{% url 'login' %}">
                         <i class="fa-solid fa-arrow-right-to-bracket"></i>
