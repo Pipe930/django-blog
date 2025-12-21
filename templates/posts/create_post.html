@@ -7,138 +7,141 @@
 {% endblock %}
 
 {% block content_main %}
-
-<div class="pt-3">
-
-    <div class="d-flex align-items-center mb-4">
-        <h2>Crear Publicación</h2>
-        <a href="{% url 'list_posts' %}" class="btn btn-warning ms-auto">
-            Volver
-        </a>
+<div class="card">
+    <div class="card-body">
+        <div class="p-3">
+        
+            <div class="d-flex align-items-center mb-4">
+                <h2>Crear Publicación</h2>
+                <a href="{% url 'list_posts' %}" class="btn btn-warning ms-auto">
+                    Volver
+                </a>
+            </div>
+        
+            <form action="{% url 'create_post' %}" method="post" class="needs-validation" enctype="multipart/form-data" novalidate>
+                {% csrf_token %}
+        
+                <div class="mb-3">
+                    <label for="id_title" class="form-label">Titulo Publicación</label>
+                    <input 
+                    type="text" 
+                    name="{{ form.title.name }}" 
+                    id="id_title" 
+                    class="form-control {% if form.title.errors %} is-invalid {% endif %}"
+                    maxlength="255"
+                    required
+                    >
+                    {% if form.title.errors %}
+                    <div class="invalid-feedback">
+                        {{ form.title.errors.as_text|slice:":-1"|cut:"* " }}
+                    </div>
+                    {% endif %}
+                </div>
+        
+                <div class="mb-3">
+                    <label for="id_subtitle" class="form-label">Subtitulo</label>
+                    <input 
+                    type="text" 
+                    name="{{ form.subtitle.name }}" 
+                    id="id_subtitle" 
+                    class="form-control {% if form.subtitle.errors %} is-invalid {% endif %}"
+                    maxlength="255"
+                    required
+                    >
+                    {% if form.subtitle.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.subtitle.errors.as_text|slice:":-1"|cut:"* " }}
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="id_content" class="form-label">Contenido</label>
+                    {{ form.media }}
+                    {{ form.content }}
+                </div>
+        
+                <div class="mb-3">
+                    <label for="id_thumbnail" class="form-label">Imagen</label>
+                    <input type="file" name="{{ form.thumbnail.name }}" accept="image/*" id="id_thumbnail" class="form-control">
+                    {% if form.thumbnail.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.thumbnail.errors.as_text|slice:":-1"|cut:"* " }}
+                        </div>
+                    {% endif %}
+                </div>
+        
+                <div class="form-check form-switch mb-3 d-inline-block" style="font-size: 18px;">
+                    <input class="form-check-input" type="checkbox" id="id_published" role="switch" name="{{form.published.name}}">
+                    <label class="form-check-label" for="id_published">
+                        Publico
+                    </label>
+                    {% if form.published.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.published.errors.as_text|slice:":-1"|cut:"* " }}
+                        </div>
+                    {% endif %}
+                </div>
+        
+                <div class="mb-3">
+                    <label for="id_author" class="form-label">Autor</label>
+                    <select 
+                    class="form-select {% if form.author.errors %} is-invalid {% endif %}" 
+                    name="{{ form.author.name }}"
+                    id="id_author"
+                    required
+                    >
+                        <option value="" selected>----</option>
+                        {% for user in form.fields.author.queryset %}
+                            <option value="{{ user.id }}">
+                                {{ user.username }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    {% if form.author.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.author.errors.as_text|slice:":-1"|cut:"* " }}
+                        </div>
+                    {% endif %}
+                </div>
+        
+                <div class="mb-3">
+                    <label for="id_category" class="form-label">Categoria</label>
+                    <select 
+                    class="form-select {% if form.category.errors %} is-invalid {% endif %}" 
+                    name="{{ form.category.name }}"
+                    id="id_category"
+                    required
+                    >
+                        <option value="" selected>----</option>
+                        {% for category in form.fields.category.queryset %}
+                            <option value="{{ category.id_category }}">
+                                {{ category.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+        
+                <div class="mb-3">
+                    <label class="form-label fw-bold mt-3">Etiquetas</label>
+                    <div id="selected-tags" class="d-flex flex-wrap gap-2 mb-2"></div>
+                    <input type="text" id="tag-search" class="form-control" placeholder="Buscar etiquetas...">
+                    <div id="tags-list" class="list-group mt-2 tag-list-container"></div>
+                    <input type="hidden" name="tags" id="tags-selected-input">
+                </div>
+        
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {% for error in form.non_field_errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                    
+                <div id="list-tags-data" data-tags="{{ tags }}"></div>
+                <button type="submit" class="btn btn-success">Crear Publicación</button>
+            </form>
+        </div>
     </div>
-
-    <form action="{% url 'create_post' %}" method="post" class="needs-validation" enctype="multipart/form-data" novalidate>
-        {% csrf_token %}
-
-        <div class="mb-3">
-            <label for="id_title" class="form-label">Titulo Publicación</label>
-            <input 
-            type="text" 
-            name="{{ form.title.name }}" 
-            id="id_title" 
-            class="form-control {% if form.title.errors %} is-invalid {% endif %}"
-            maxlength="255"
-            required
-            >
-            {% if form.title.errors %}
-            <div class="invalid-feedback">
-                {{ form.title.errors.as_text|slice:":-1"|cut:"* " }}
-            </div>
-            {% endif %}
-        </div>
-
-        <div class="mb-3">
-            <label for="id_subtitle" class="form-label">Subtitulo</label>
-            <input 
-            type="text" 
-            name="{{ form.subtitle.name }}" 
-            id="id_subtitle" 
-            class="form-control {% if form.subtitle.errors %} is-invalid {% endif %}"
-            maxlength="255"
-            required
-            >
-            {% if form.subtitle.errors %}
-                <div class="invalid-feedback">
-                    {{ form.subtitle.errors.as_text|slice:":-1"|cut:"* " }}
-                </div>
-            {% endif %}
-        </div>
-        <div class="mb-3">
-            <label for="id_content" class="form-label">Contenido</label>
-            {{ form.media }}
-            {{ form.content }}
-        </div>
-
-        <div class="mb-3">
-            <label for="id_thumbnail" class="form-label">Imagen</label>
-            <input type="file" name="{{ form.thumbnail.name }}" accept="image/*" id="id_thumbnail" class="form-control">
-            {% if form.thumbnail.errors %}
-                <div class="invalid-feedback">
-                    {{ form.thumbnail.errors.as_text|slice:":-1"|cut:"* " }}
-                </div>
-            {% endif %}
-        </div>
-
-        <div class="form-check form-switch mb-3 d-inline-block" style="font-size: 18px;">
-            <input class="form-check-input" type="checkbox" id="id_published" role="switch" name="{{form.published.name}}">
-            <label class="form-check-label" for="id_published">
-                Publico
-            </label>
-            {% if form.published.errors %}
-                <div class="invalid-feedback">
-                    {{ form.published.errors.as_text|slice:":-1"|cut:"* " }}
-                </div>
-            {% endif %}
-        </div>
-
-        <div class="mb-3">
-            <label for="id_author" class="form-label">Autor</label>
-            <select 
-            class="form-select {% if form.author.errors %} is-invalid {% endif %}" 
-            name="{{ form.author.name }}"
-            id="id_author"
-            required
-            >
-                <option value="" selected>----</option>
-                {% for user in form.fields.author.queryset %}
-                    <option value="{{ user.id }}">
-                        {{ user.username }}
-                    </option>
-                {% endfor %}
-            </select>
-            {% if form.author.errors %}
-                <div class="invalid-feedback">
-                    {{ form.author.errors.as_text|slice:":-1"|cut:"* " }}
-                </div>
-            {% endif %}
-        </div>
-
-        <div class="mb-3">
-            <label for="id_category" class="form-label">Categoria</label>
-            <select 
-            class="form-select {% if form.category.errors %} is-invalid {% endif %}" 
-            name="{{ form.category.name }}"
-            id="id_category"
-            required
-            >
-                <option value="" selected>----</option>
-                {% for category in form.fields.category.queryset %}
-                    <option value="{{ category.id_category }}">
-                        {{ category.name }}
-                    </option>
-                {% endfor %}
-            </select>
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label fw-bold mt-3">Etiquetas</label>
-            <div id="selected-tags" class="d-flex flex-wrap gap-2 mb-2"></div>
-            <input type="text" id="tag-search" class="form-control" placeholder="Buscar etiquetas...">
-            <div id="tags-list" class="list-group mt-2 tag-list-container"></div>
-            <input type="hidden" name="tags" id="tags-selected-input">
-        </div>
-
-        {% if form.non_field_errors %}
-            <div class="alert alert-danger">
-                {% for error in form.non_field_errors %}
-                    {{ error }}
-                {% endfor %}
-            </div>
-        {% endif %}
-            
-        <div id="list-tags-data" data-tags="{{ tags }}"></div>
-        <button type="submit" class="btn btn-success">Crear Publicación</button>
-    </form>
 </div>
 {% endblock %}
 

@@ -2,44 +2,49 @@
 
 {% block content_main %}
 
-<div class="pt-3">
-
-    <div class="d-flex align-items-center mb-4">
-        <h2>Crear Etiqueta</h2>
-        <a href="{% url 'list_tags' %}" class="btn btn-warning ms-auto">
-            Volver
-        </a>
-    </div>
-
-    <form action="{% url 'create_tag' %}" method="post" class="needs-validation" novalidate>
-        {% csrf_token %}
-
-        <div class="mb-3">
-            <label for="id_name" class="form-label">Nombre</label>
-            <input 
-            type="text" 
-            name="{{ form.name.name }}" 
-            id="id_name" 
-            class="form-control {% if form.name.errors %} is-invalid {% endif %}"
-            required
-            >
-            {% if form.name.errors %}
-            <div class="invalid-feedback">
-                {{ form.name.errors.as_text|slice:":-1"|cut:"* " }}
+<div class="card">
+    <div class="card-body">       
+        <div class="p-3">
+        
+            <div class="d-flex align-items-center mb-4">
+                <h2>Crear Etiqueta</h2>
+                <a href="{% url 'list_tags' %}" class="btn btn-warning ms-auto">
+                    Volver
+                </a>
             </div>
-            {% endif %}
+        
+            <form action="{% url 'create_tag' %}" method="post" class="needs-validation" novalidate>
+                {% csrf_token %}
+        
+                <div class="mb-3">
+                    <label for="id_name" class="form-label">Nombre</label>
+                    <input 
+                    type="text" 
+                    name="{{ form.name.name }}" 
+                    id="id_name" 
+                    class="form-control {% if form.name.errors %} is-invalid {% endif %}"
+                    required
+                    >
+                    {% if form.name.errors %}
+                    <div class="invalid-feedback">
+                        {{ form.name.errors.as_text|slice:":-1"|cut:"* " }}
+                    </div>
+                    {% endif %}
+                </div>
+        
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {% for error in form.non_field_errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+        
+                <button type="submit" class="btn btn-success">Crear Etiqueta</button>
+            </form>
         </div>
-
-        {% if form.non_field_errors %}
-            <div class="alert alert-danger">
-                {% for error in form.non_field_errors %}
-                    {{ error }}
-                {% endfor %}
-            </div>
-        {% endif %}
-
-        <button type="submit" class="btn btn-success">Crear Etiqueta</button>
-    </form>
+    </div>
 </div>
+
 
 {% endblock %}

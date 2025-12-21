@@ -1,50 +1,52 @@
 {% extends 'dashboard.html' %}
 
 {% block content_main %}
-
-<div class="pt-3">
-
-    <div class="d-flex align-items-center mb-4">
-        <h2>Crear Categoria</h2>
-        <a href="{% url 'list_categories' %}" class="btn btn-warning ms-auto">
-            Volver
-        </a>
+<div class="card">
+    <div class="card-body">
+        <div class="p-3">
+            <div class="d-flex align-items-center mb-4">
+                <h2>Crear Categoria</h2>
+                <a href="{% url 'list_categories' %}" class="btn btn-warning ms-auto">
+                    Volver
+                </a>
+            </div>
+        
+            <form action="{% url 'create_category' %}" method="post" class="needs-validation" novalidate>
+                {% csrf_token %}
+        
+                <div class="mb-3">
+                    <label for="id_name" class="form-label">Nombre</label>
+                    <input 
+                    type="text" 
+                    name="{{ form.name.name }}" 
+                    id="id_name" 
+                    class="form-control {% if form.name.errors %} is-invalid {% endif %}"
+                    required
+                    >
+                    {% if form.name.errors %}
+                    <div class="invalid-feedback">
+                        {{ form.name.errors.as_text|slice:":-1"|cut:"* " }}
+                    </div>
+                    {% endif %}
+                </div>
+        
+                <div class="mb-3">
+                    <label for="id_description" class="form-label">Descripción</label>
+                    <textarea name="{{ form.description.name }}" id="id_description" rows="5" class="form-control"></textarea>
+                </div>
+        
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {% for error in form.non_field_errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+        
+                <button type="submit" class="btn btn-success">Crear Categoria</button>
+            </form>
+        </div>
     </div>
-
-    <form action="{% url 'create_category' %}" method="post" class="needs-validation" novalidate>
-        {% csrf_token %}
-
-        <div class="mb-3">
-            <label for="id_name" class="form-label">Nombre</label>
-            <input 
-            type="text" 
-            name="{{ form.name.name }}" 
-            id="id_name" 
-            class="form-control {% if form.name.errors %} is-invalid {% endif %}"
-            required
-            >
-            {% if form.name.errors %}
-            <div class="invalid-feedback">
-                {{ form.name.errors.as_text|slice:":-1"|cut:"* " }}
-            </div>
-            {% endif %}
-        </div>
-
-        <div class="mb-3">
-            <label for="id_description" class="form-label">Descripción</label>
-            <textarea name="{{ form.description.name }}" id="id_description" rows="5" class="form-control"></textarea>
-        </div>
-
-        {% if form.non_field_errors %}
-            <div class="alert alert-danger">
-                {% for error in form.non_field_errors %}
-                    {{ error }}
-                {% endfor %}
-            </div>
-        {% endif %}
-
-        <button type="submit" class="btn btn-success">Crear Categoria</button>
-    </form>
 </div>
 
 {% endblock %}

@@ -5,7 +5,6 @@ from .forms import CreateCategoryForm, CreateTagForm
 import sweetify
 from apps.roles.mixin import PermissionValidMixin
 
-# Create your views here.
 class ListTagsView(PermissionValidMixin, ListView):
     model = Tag
     template_name = "tags/list_tags.html"

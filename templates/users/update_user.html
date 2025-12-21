@@ -8,128 +8,132 @@
 
 {% block content_main %}
 
-<div class="my-5">
+<div class="card">
+    <div class="card-body">
+        <div class="p-3">
 
-    <div class="d-flex align-items-center mb-4">
-        <h2>Actualizar Usuario {{user.username}}</h2>
-        <a href="{% url 'list_users' %}" class="btn btn-warning ms-auto">
-            Volver
-        </a>
+            <div class="d-flex align-items-center mb-4">
+                <h2>Actualizar Usuario {{user.username}}</h2>
+                <a href="{% url 'list_users' %}" class="btn btn-warning ms-auto">
+                    Volver
+                </a>
+            </div>
+
+            <form action="{% url 'update_user' user.id %}" method="post" class="needs-validation" novalidate>
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="id_username" class="form-label">Nombre Usuario</label>
+                    <input 
+                    type="text" 
+                    name="{{ form.username.name }}"
+                    value="{{ form.username.value }}"
+                    id="id_username" 
+                    class="form-control {% if form.username.errors %} is-invalid {% endif %}"
+                    required
+                    >
+                    {% if form.username.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.username.errors.as_text|slice:":-1"|cut:"* " }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_email" class="form-label">Correo</label>
+                    <input 
+                    type="email" 
+                    name="{{ form.email.name }}"
+                    value="{{ form.email.value }}" 
+                    id="id_email" 
+                    class="form-control {% if form.email.errors %} is-invalid {% endif %}"
+                    placeholder="ejemplo@gmail.com"
+                    required
+                    >
+                    {% if form.email.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.email.errors.as_text|slice:":-1"|cut:"* " }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_status" class="form-label">Estado</label>
+                    <select 
+                    class="form-select {% if form.status.errors %} is-invalid {% endif %}" 
+                    name="{{ form.status.name }}"
+                    id="id_status"
+                    >
+                        {% for value, label in form.fields.status.choices %}
+                            <option value="{{ value }}" {% if form.status.value == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_biography" class="form-label">Biografia</label>
+                    <textarea name="{{ form.biography.name }}" id="id_biography" rows="5" class="form-control">{{ form.biography.value }}</textarea>
+                </div>
+
+                <div class="mb-4">
+                    <div class="dual-listbox">
+            
+                        <div class="listbox-container listbox-roles-aviables">
+                            <div class="listbox-title">Roles disponibles</div>
+                            <ul id="availableList" class="listbox">
+                                {% for role in roles %}
+                                    <li data-id="{{ role.id_role }}">{{ role.name }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+            
+                        <div class="dual-buttons">
+                            
+                            <button id="btnAddAll" class="btn btn-primary" type="button">
+                                <i class="fa-solid fa-angles-right fa-lg"></i>
+                            </button>
+
+                            <button id="btnAdd" class="btn btn-secondary disabled" type="button">
+                                <i class="fa-solid fa-angle-right"></i>
+                            </button>
+                            
+                            <button id="btnRemove" class="btn btn-secondary disabled" type="button">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </button>
+
+                            <button id="btnRemoveAll" class="btn btn-primary" type="button">
+                                <i class="fa-solid fa-angles-left fa-lg"></i>
+                            </button>
+                        </div>
+            
+                        <div class="listbox-container listbox-roles-selected">
+                            <div class="listbox-title">Roles del usuario</div>
+                            <ul id="userList" class="listbox">
+                                {% for role in user_roles %}
+                                <li data-id="{{ role.id_role }}">{{ role.name }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+            
+                    </div>
+            
+                    <input type="hidden" name="role_ids" id="roleIds">
+                </div>
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {% for error in form.non_field_errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <button type="submit" class="btn btn-primary">Actualizar Usuario</button>
+            </form>
+        </div>
     </div>
-
-    <form action="{% url 'update_user' user.id %}" method="post" class="needs-validation" novalidate>
-        {% csrf_token %}
-
-        <div class="mb-3">
-            <label for="id_username" class="form-label">Nombre Usuario</label>
-            <input 
-            type="text" 
-            name="{{ form.username.name }}"
-            value="{{ form.username.value }}"
-            id="id_username" 
-            class="form-control {% if form.username.errors %} is-invalid {% endif %}"
-            required
-            >
-            {% if form.username.errors %}
-                <div class="invalid-feedback">
-                    {{ form.username.errors.as_text|slice:":-1"|cut:"* " }}
-                </div>
-            {% endif %}
-        </div>
-
-        <div class="mb-3">
-            <label for="id_email" class="form-label">Correo</label>
-            <input 
-            type="email" 
-            name="{{ form.email.name }}"
-            value="{{ form.email.value }}" 
-            id="id_email" 
-            class="form-control {% if form.email.errors %} is-invalid {% endif %}"
-            placeholder="ejemplo@gmail.com"
-            required
-            >
-            {% if form.email.errors %}
-                <div class="invalid-feedback">
-                    {{ form.email.errors.as_text|slice:":-1"|cut:"* " }}
-                </div>
-            {% endif %}
-        </div>
-
-        <div class="mb-3">
-            <label for="id_status" class="form-label">Estado</label>
-            <select 
-            class="form-select {% if form.status.errors %} is-invalid {% endif %}" 
-            name="{{ form.status.name }}"
-            id="id_status"
-            >
-                {% for value, label in form.fields.status.choices %}
-                    <option value="{{ value }}" {% if form.status.value == value %}selected{% endif %}>
-                        {{ label }}
-                    </option>
-                {% endfor %}
-            </select>
-        </div>
-
-        <div class="mb-3">
-            <label for="id_biography" class="form-label">Biografia</label>
-            <textarea name="{{ form.biography.name }}" id="id_biography" rows="5" class="form-control">{{ form.biography.value }}</textarea>
-        </div>
-
-        <div class="mb-4">
-            <div class="dual-listbox">
-    
-                <div class="listbox-container listbox-roles-aviables">
-                    <div class="listbox-title">Roles disponibles</div>
-                    <ul id="availableList" class="listbox">
-                        {% for role in roles %}
-                            <li data-id="{{ role.id_role }}">{{ role.name }}</li>
-                        {% endfor %}
-                    </ul>
-                </div>
-    
-                <div class="dual-buttons">
-                    
-                    <button id="btnAddAll" class="btn btn-primary" type="button">
-                        <i class="fa-solid fa-angles-right fa-lg"></i>
-                    </button>
-
-                    <button id="btnAdd" class="btn btn-secondary disabled" type="button">
-                        <i class="fa-solid fa-angle-right"></i>
-                    </button>
-                    
-                    <button id="btnRemove" class="btn btn-secondary disabled" type="button">
-                        <i class="fa-solid fa-angle-left"></i>
-                    </button>
-
-                    <button id="btnRemoveAll" class="btn btn-primary" type="button">
-                        <i class="fa-solid fa-angles-left fa-lg"></i>
-                    </button>
-                </div>
-    
-                <div class="listbox-container listbox-roles-selected">
-                    <div class="listbox-title">Roles del usuario</div>
-                    <ul id="userList" class="listbox">
-                        {% for role in user_roles %}
-                        <li data-id="{{ role.id_role }}">{{ role.name }}</li>
-                        {% endfor %}
-                    </ul>
-                </div>
-    
-            </div>
-    
-            <input type="hidden" name="role_ids" id="roleIds">
-        </div>
-
-        {% if form.non_field_errors %}
-            <div class="alert alert-danger">
-                {% for error in form.non_field_errors %}
-                    {{ error }}
-                {% endfor %}
-            </div>
-        {% endif %}
-
-        <button type="submit" class="btn btn-primary">Actualizar Usuario</button>
-    </form>
 </div>
 
 {% endblock %}
