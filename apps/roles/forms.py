@@ -7,7 +7,7 @@ class CreateRoleForm(ModelForm):
     class Meta:
 
         model = Role
-        fields = ('name', 'description')
+        fields = ('name', 'required_otp', 'description')
 
 class CreatePermissionForm(ModelForm):
 

@@ -47,6 +47,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'apps.authusers.middleware.RoleOTPRequiredMiddleware'
 ]
 
 ROOT_URLCONF = 'core.urls'
@@ -138,6 +139,7 @@ MEDIA_ROOT = join(BASE_DIR, 'static/media/')
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = 'users.User'
+MAX_ATTEMPTS_OTP = 5
 
 LOGIN_URL = '/auth/login'
 LOGIN_REDIRECT_URL = '/'

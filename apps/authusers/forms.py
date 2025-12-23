@@ -35,3 +35,7 @@ class UpdateProfileForm(ModelForm):
 
         model = User
         fields = ("username", "email", "biography")
+
+class VerifyOTPForm(Form):
+
+    otp = CharField(max_length=6, required=True)

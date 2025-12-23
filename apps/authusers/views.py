@@ -1,32 +1,75 @@
-from django.contrib.auth import authenticate, login, logout, get_user_model
+from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.forms import PasswordResetForm
+from django.contrib.auth.tokens import default_token_generator
 from django.http import HttpResponseRedirect, Http404
 from django.views.generic import FormView, RedirectView, CreateView, DetailView, UpdateView, DeleteView
-from apps.users.forms import CreateUserForm
-from apps.roles.models import Role
-from .forms import AuthenticationForm, ResetPasswordForm, ChangePasswordForm, UpdateProfileForm
 from django.urls import reverse_lazy
 from django.template.loader import render_to_string
 from django.core.mail import send_mail, BadHeaderError
-from django.contrib.auth.tokens import default_token_generator
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
 from apps.common.functions_passwords import valid_len_password
+from apps.users.forms import CreateUserForm
+from apps.roles.models import Role
+from apps.users.models import EmailOTP, User
+from core.settings import MAX_ATTEMPTS_OTP
+from .forms import AuthenticationForm, ResetPasswordForm, ChangePasswordForm, UpdateProfileForm, VerifyOTPForm
+from .utils import generate_otp
+from .emails import send_otp_email
 import sweetify
-
-User = get_user_model()
 
 class SignInView(FormView):
     form_class = AuthenticationForm
     template_name = "auth/sign-in.html"
     success_url = reverse_lazy("home")
 
-    def get_success_url(self, user):
-        if user.roles.filter(permissions__codename="access_adminpanel").exists():
+    def otp_flow(self, user: User):
+        code, code_hash = generate_otp()
+
+        EmailOTP.objects.create(
+            user=user,
+            code_hash=code_hash
+        )
+
+        send_otp_email(user, code)
+
+        self.request.session["otp_user_id"] = user.id
+
+        sweetify.success(
+            self.request,
+            title="Verificación de usuario",
+            text=(
+                "Se envió un correo al email asociado a tu cuenta "
+                "con un código de verificación."
+            ),
+            persistent="Cerrar"
+        )
+
+        return reverse_lazy("verify_otp")
+    
+    def success_login(self, user: User):
+        login(self.request, user)
+
+        sweetify.success(
+            self.request,
+            title="Usuario autenticado",
+            text=f"Bienvenido {user.username}",
+            persistent="Cerrar"
+        )
+
+        if user.roles.filter(
+            permissions__codename="access_adminpanel"
+        ).exists():
             return reverse_lazy("dashboard")
 
         return self.success_url
+
+    def get_success_url(self, user: User):
+        if user.roles.filter(required_otp=True).exists():
+            return self.otp_flow(user)
+
+        return self.success_login(user)
 
     def form_valid(self, form):
         username = form.cleaned_data["username"]
@@ -40,9 +83,7 @@ class SignInView(FormView):
         if user_valid.status != User.StatusUserChoice.active:
             form.add_error(None, "La cuenta no está activa. Contacta con el soporte.")
             return self.form_invalid(form)
-
-        login(self.request, user_valid)
-        sweetify.success(self.request, title="Usuario Autenticado", text=f"Usuario autenticado con exito bienvenido {username}", persistent='Cerrar')
+        
         return HttpResponseRedirect(self.get_success_url(user_valid))
 
 class SignUpView(CreateView):
@@ -57,7 +98,7 @@ class SignUpView(CreateView):
         role = Role.objects.filter(name="USER")
         new_user.roles.add(role)
         new_user.save()
-        sweetify.success(self.request, "Usuario registrado con exito", persistent='Cerrar')
+        sweetify.success(self.request, "Usuario registrado con exito", persistent="Cerrar")
         return HttpResponseRedirect(self.success_url)
     
 class ForgotPasswordView(FormView):
@@ -93,7 +134,7 @@ class ForgotPasswordView(FormView):
             form.add_error(None, "Se ha producido un error al enviar el correo electrónico.")
             return self.form_invalid(form)
         
-        sweetify.success(self.request, title="Correo Envíado", text="Se envio un correo electronico con un link para resetear tu contraseña", persistent='Cerrar')
+        sweetify.success(self.request, title="Correo Envíado", text="Se envio un correo electronico con un link para resetear tu contraseña", persistent="Cerrar")
         return HttpResponseRedirect(self.success_url)
 
 class ResetPasswordConfirmView(FormView):
@@ -102,11 +143,9 @@ class ResetPasswordConfirmView(FormView):
     success_url = reverse_lazy("login")
 
     def form_valid(self, form):
-
         new_password = form.cleaned_data.get("new_password")
         uidb64 = self.kwargs.get("uidb64")
         token = self.kwargs.get("token")
-
         uid = urlsafe_base64_decode(uidb64).decode()
         user = User.objects.filter(pk=uid).first()
 
@@ -118,9 +157,46 @@ class ResetPasswordConfirmView(FormView):
 
         user.set_password(new_password)
         user.save()
-        sweetify.success(self.request, title="Contraseña Reestablecida", text="Tu contraseña a sido reestablecida con exito.", persistent='Cerrar')
+        sweetify.success(self.request, title="Contraseña Reestablecida", text="Tu contraseña a sido reestablecida con exito.", persistent="Cerrar")
         return HttpResponseRedirect(self.success_url)
-    
+
+class VerifyOTPView(FormView):
+    form_class = VerifyOTPForm
+    success_url = reverse_lazy("dashboard")
+    error_url = reverse_lazy("login")
+    template_name = "auth/verify_otp.html"
+
+    def get_email_otp(self):
+        return EmailOTP.objects.filter(user=self.request.session.get("otp_user_id"), is_used=False).first()
+
+    def form_valid(self, form):
+
+        email_otp = self.get_email_otp()
+
+        if email_otp is None:
+            return HttpResponseRedirect(self.error_url)
+
+        if email_otp.attempts >= MAX_ATTEMPTS_OTP:
+            sweetify.error(self.request, title="Muchos Intentos", text="Se han acabado los intento", persistent="Cerrar")
+            return HttpResponseRedirect(self.error_url)
+
+        code = form.cleaned_data.get("otp")
+        check_code = email_otp.check_code(code)
+        email_otp.attempts += 1
+        email_otp.save()
+
+        if not check_code:
+            sweetify.error(self.request, "Codigo Invalido", persistent="Cerrar")
+            return HttpResponseRedirect(reverse_lazy("login"))
+        
+        login(self.request, email_otp.user)
+        self.request.session["otp_verified"] = True
+        del self.request.session["otp_user_id"]
+        email_otp.is_used = True
+        email_otp.save()
+
+        return HttpResponseRedirect(self.success_url)
+
 class ChangePasswordView(LoginRequiredMixin, FormView):
     form_class = ChangePasswordForm
     template_name = "auth/change_password.html"
@@ -141,7 +217,7 @@ class ChangePasswordView(LoginRequiredMixin, FormView):
         user.set_password(new_password)
         user.save()
         logout(self.request)
-        sweetify.success(self.request, title="Contraseña Cambiada", text="Tu contraseña a sido cambida con exito, tendras que volver a iniciar sesión", persistent='Cerrar')
+        sweetify.success(self.request, title="Contraseña Cambiada", text="Tu contraseña a sido cambida con exito, tendras que volver a iniciar sesión", persistent="Cerrar")
         return HttpResponseRedirect(self.success_url)
 
 class LogoutView(LoginRequiredMixin, RedirectView):
@@ -179,7 +255,7 @@ class UpdateProfileView(LoginRequiredMixin, UpdateView):
         return user
 
     def form_valid(self, form):
-        sweetify.success(self.request, title="Perfil Actualizado", text="Tu perfil a sido actualizado con exito.", persistent='Cerrar')
+        sweetify.success(self.request, title="Perfil Actualizado", text="Tu perfil a sido actualizado con exito.", persistent="Cerrar")
         return super().form_valid(form)
     
 class DeleteAccountView(LoginRequiredMixin, DeleteView):
@@ -192,13 +268,13 @@ class DeleteAccountView(LoginRequiredMixin, DeleteView):
         password_form = request.POST.get("password_delete")
 
         if not user.check_password(password_form):
-            sweetify.error(request, title="Error", text="La contraseña ingresada es incorrecta", persistent='Cerrar')
+            sweetify.error(request, title="Error", text="La contraseña ingresada es incorrecta", persistent="Cerrar")
             return HttpResponseRedirect(reverse_lazy("profile"))
         
         user.status = User.StatusUserChoice.inactive
         user.save()
         user.soft_delete()
         logout(request)
-        sweetify.success(request, title="Cuenta Eliminada", text="Tu cuenta a sido eliminada con exito.", persistent='Cerrar')
+        sweetify.success(request, title="Cuenta Eliminada", text="Tu cuenta a sido eliminada con exito.", persistent="Cerrar")
 
         return HttpResponseRedirect(self.success_url)

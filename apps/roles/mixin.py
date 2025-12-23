@@ -83,7 +83,7 @@ class AdminPanelAccessMixin:
         if not has_access:
             sweetify.error(
                 request,
-                title="Acceso restringido",
+                title="Acceso Denegado",
                 text="No tienes permisos para acceder al panel de administración",
                 persistent="Cerrar",
             )

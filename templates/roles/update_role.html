@@ -41,6 +41,18 @@
                     <label for="id_description" class="form-label">Descripción</label>
                     <textarea name="{{ form.description.name }}" id="id_description" rows="5" class="form-control">{{form.description.value}}</textarea>
                 </div>
+
+                <div class="form-check form-switch mb-3 d-inline-block" style="font-size: 18px;">
+                    <input class="form-check-input" type="checkbox" id="id_required_otp" role="switch" name="{{form.required_otp.name}}" {% if form.required_otp.value %}checked{% endif %}>
+                    <label class="form-check-label" for="id_required_otp">
+                        Verificación OTP
+                    </label>
+                    {% if form.required_otp.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.required_otp.errors.as_text|slice:":-1"|cut:"* " }}
+                        </div>
+                    {% endif %}
+                </div>
         
                 <div class="mb-4">
                     <div class="dual-listbox">

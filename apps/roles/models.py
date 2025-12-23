@@ -5,6 +5,7 @@ class Role(models.Model):
 
     id_role = models.BigAutoField(primary_key=True)
     name = models.CharField(max_length=60, unique=True)
+    required_otp = models.BooleanField(default=False)
     description = models.TextField(null=True, blank=True)
     permissions = models.ManyToManyField(Permission, related_name="permissions")
 

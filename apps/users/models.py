@@ -3,6 +3,8 @@ from django.contrib.auth.models import BaseUserManager, AbstractBaseUser
 from apps.common.models import BaseModel, SoftDeleteModel
 from apps.common.managers import SoftDeleteManager
 from apps.roles.models import Role
+from django.utils import timezone
+from hashlib import sha256
 
 class UserManager(SoftDeleteManager, BaseUserManager):
 
@@ -49,10 +51,29 @@ class User(AbstractBaseUser, BaseModel, SoftDeleteModel):
 
     class Meta:
         db_table = "user"
-        verbose_name = "user"
-        verbose_name_plural = "users"
+        verbose_name = "User"
+        verbose_name_plural = "Users"
 
     USERNAME_FIELD = "username"
 
     def __str__(self) -> str:
         return self.username
+
+class EmailOTP(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    code_hash = models.CharField(max_length=64)
+    created_at = models.DateTimeField(auto_now_add=True)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    is_used = models.BooleanField(default=False)
+
+    class Meta:
+        db_table = "email_otp"
+        verbose_name = "EmailOTP"
+        verbose_name_plural = "EmailOTP"
+
+    def is_expired(self):
+        return timezone.now() > self.created_at + timezone.timedelta(minutes=10)
+
+    def check_code(self, raw_code):
+        hashed = sha256(raw_code.encode()).hexdigest()
+        return hashed == self.code_hash

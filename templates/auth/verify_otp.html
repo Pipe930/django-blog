@@ -1,0 +1,61 @@
+{% extends 'auth/sign-in.html' %}
+
+{% block title %}
+4chan | Verify OTP
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-body p-5">
+        <h3 class="card-title text-center mb-3">Verificación de Seguridad</h3>
+        <p class="text-muted text-center small mb-4">
+            Hemos enviado un código de verificación a tu correo electrónico.
+            Ingresa el código de 6 dígitos para continuar.
+        </p>
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {% for error in form.non_field_errors %}
+                    {{ error }}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        
+        <form action="" method="post" class="needs-validation" novalidate>
+            {% csrf_token %}
+            <div class="mb-3">
+                <input
+                    type="text"
+                    name="{{form.otp.name}}"
+                    id="otp"
+                    class="form-control text-center fs-5 {% if form.otp.errors %} is-invalid {% endif %}"
+                    placeholder="••••••"
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                    inputmode="numeric"
+                    required
+                    autofocus
+                >
+                {% if form.otp.errors %}
+                    <div class="invalid-feedback">
+                        {{ form.otp.errors.as_text|slice:":-1"|cut:"* " }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-success">
+                    Verificar código
+                </button>
+            </div>
+        </form>
+
+        <div class="text-center mt-3">
+            <small class="text-muted">
+                El código expira en 10 minutos.
+            </small>
+        </div>
+    </div>
+</div>
+{% endblock %}
