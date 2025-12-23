@@ -44,7 +44,7 @@
                             </li>
                         </ul>
                     </div>
-                    {% if request.user.is_admin or request.user.is_staff %}
+                    {% if request.user.is_access_admin %}
                         <div class="container-button-admin">
                             <a href="{% url 'dashboard' %}" class="btn btn-primary ms-3">
                                 <i class="fa-solid fa-screwdriver-wrench"></i>

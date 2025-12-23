@@ -1,11 +1,12 @@
-from django.views.generic import ListView, CreateView, UpdateView
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+from django.http import HttpResponseRedirect
 from .models import Category, Tag
 from django.urls import reverse_lazy
 from .forms import CreateCategoryForm, CreateTagForm
 import sweetify
-from apps.roles.mixin import PermissionValidMixin
+from apps.roles.mixin import PermissionAccessMixin, AdminPanelAccessMixin
 
-class ListTagsView(PermissionValidMixin, ListView):
+class ListTagsView(AdminPanelAccessMixin, PermissionAccessMixin, ListView):
     model = Tag
     template_name = "tags/list_tags.html"
     context_object_name = "list_tags"
@@ -22,7 +23,7 @@ class ListTagsView(PermissionValidMixin, ListView):
 
         return queryset
 
-class CreateTagView(PermissionValidMixin, CreateView):
+class CreateTagView(AdminPanelAccessMixin, PermissionAccessMixin, CreateView):
     model = Tag
     template_name = "tags/create_tag.html"
     form_class = CreateTagForm
@@ -30,10 +31,10 @@ class CreateTagView(PermissionValidMixin, CreateView):
     permission_codename = ("add_tag",)
 
     def form_valid(self, form):
-        sweetify.success(self.request, 'Etiqueta creada con exito!', persistent='Cerrar')
+        sweetify.success(self.request, title="Etiqueta Creada", text="La etiqueta fue creada con exito!", persistent="Cerrar")
         return super().form_valid(form)
     
-class UpdateTagView(PermissionValidMixin, UpdateView):
+class UpdateTagView(AdminPanelAccessMixin, PermissionAccessMixin, UpdateView):
     model = Tag
     template_name = "tags/update_tag.html"
     form_class = CreateTagForm
@@ -41,10 +42,24 @@ class UpdateTagView(PermissionValidMixin, UpdateView):
     permission_codename = ("change_tag",)
 
     def form_valid(self, form):
-        sweetify.success(self.request, 'Etiqueta actualizada con exito!', persistent='Cerrar')
+        sweetify.success(self.request, title="Etiqueta Actualizada", text="La etiqueta fue actualizada con exito!", persistent="Cerrar")
         return super().form_valid(form)
 
-class ListCategoriesView(PermissionValidMixin, ListView):
+class DeleteTagView(AdminPanelAccessMixin, PermissionAccessMixin, DeleteView):
+    model = Tag
+    success_url = reverse_lazy("list_tags")
+    permission_codename = ("delete_tag",)
+
+    def post(self, request, *args, **kwargs):
+
+        tag = self.get_object()
+        tag.posts.clear()
+        tag.delete()
+
+        sweetify.success(self.request, title="Etiqueta Eliminada", text="La etiqueta fue eliminada con exito!", persistent="Cerrar")
+        return HttpResponseRedirect(self.success_url)
+
+class ListCategoriesView(AdminPanelAccessMixin, PermissionAccessMixin, ListView):
     model = Category
     template_name = "categories/list_categories.html"
     context_object_name = "list_categories"
@@ -61,7 +76,7 @@ class ListCategoriesView(PermissionValidMixin, ListView):
 
         return queryset
 
-class CreateCategoryView(PermissionValidMixin, CreateView):
+class CreateCategoryView(AdminPanelAccessMixin, PermissionAccessMixin, CreateView):
 
     model = Category
     template_name = "categories/create_category.html"
@@ -70,10 +85,10 @@ class CreateCategoryView(PermissionValidMixin, CreateView):
     permission_codename = ("add_category",)
 
     def form_valid(self, form):
-        sweetify.success(self.request, 'Categoria creada con exito!', persistent='Cerrar')
+        sweetify.success(self.request, title="Categoria Creada", text="La categoria fue creada con exito!", persistent="Cerrar")
         return super().form_valid(form)
 
-class UpdateCategoryView(PermissionValidMixin, UpdateView):
+class UpdateCategoryView(AdminPanelAccessMixin, PermissionAccessMixin, UpdateView):
 
     model = Category
     template_name = "categories/update_category.html"
@@ -82,5 +97,23 @@ class UpdateCategoryView(PermissionValidMixin, UpdateView):
     permission_codename = ("change_category",)
 
     def form_valid(self, form):
-        sweetify.success(self.request, 'Categoria actualizada con exito!', persistent='Cerrar')
+        sweetify.success(self.request, title="Categoria Actualizada", text="La categoria se actualizo correctamente", persistent="Cerrar")
         return super().form_valid(form)
+
+class DeleteCategoryView(AdminPanelAccessMixin, PermissionAccessMixin, DeleteView):
+    model = Category
+    success_url = reverse_lazy("list_categories")
+    permission_codename = ("delete_category",)
+
+    def post(self, request, *args, **kwargs):
+
+        category = self.get_object()
+        posts = category.posts.all()
+
+        if posts.count() != 0:
+            for post in posts:
+                post.category = None
+        
+        category.delete()
+        sweetify.success(self.request, title="Categoria Eliminada", text="La categoria se elimino con exito!", persistent="Cerrar")
+        return HttpResponseRedirect(self.success_url)

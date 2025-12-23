@@ -36,6 +36,11 @@
                         <td>{{tag.name}}</td>
                         <td class="text-center">
                             {% if "delete_tag" in user_permissions %}
+                            <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-user-id="{{ tag.id_tag }}" id="btnModalDelete">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                            {% endif %}
+                            {% if "change_tag" in user_permissions %}
                             <a class="btn btn-primary btn-sm" href="{% url 'update_tag' tag.id_tag %}">
                                 <i class="fa-solid fa-pen-to-square"></i>
                             </a>
@@ -108,4 +113,28 @@
     </div>
 </div>
 
+<div class="modal fade" data-bs-backdrop="static" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="confirmDeleteModalLabel">Eliminar Etiqueta</h1>
+            </div>
+            <div class="modal-body">
+                <b>¿Estás seguro de que deseas eliminar esta etiqueta?</b>
+            </div>
+            <div class="modal-footer d-flex justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <form action="/admin/tags/delete/" method="post" id="form-confirm-delete">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+    <script src="{% static 'js/modal_delete.js' %}"></script>
 {% endblock %}

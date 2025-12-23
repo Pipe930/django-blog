@@ -38,6 +38,11 @@
                         <td>{{category.description}}</td>
                         {% if "delete_category" in user_permissions or "change_category" in user_permissions %}
                         <td class="text-center">
+                            {% if "delete_category" in user_permissions %}
+                            <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-user-id="{{ category.id_category }}" id="btnModalDelete">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                            {% endif %}
                             {% if "change_category" in user_permissions %}
                             <a class="btn btn-primary btn-sm" href="{% url 'update_category' category.id_category %}">
                                 <i class="fa-solid fa-pen-to-square"></i>
@@ -112,4 +117,28 @@
     </div>
 </div>
 
+<div class="modal fade" data-bs-backdrop="static" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="confirmDeleteModalLabel">Eliminar Categoría</h1>
+            </div>
+            <div class="modal-body">
+                <b>¿Estás seguro de que deseas eliminar esta categoría?</b>
+            </div>
+            <div class="modal-footer d-flex justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <form action="/admin/categories/delete/" method="post" id="form-confirm-delete">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+    <script src="{% static 'js/modal_delete.js' %}"></script>
 {% endblock %}

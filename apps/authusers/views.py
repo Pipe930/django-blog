@@ -23,8 +23,7 @@ class SignInView(FormView):
     success_url = reverse_lazy("home")
 
     def get_success_url(self, user):
-
-        if user.roles.filter(name__iexact="admin").exists() or user.roles.filter(name__iexact="staff").exists():
+        if user.roles.filter(permissions__codename="access_adminpanel").exists():
             return reverse_lazy("dashboard")
 
         return self.success_url
@@ -43,7 +42,7 @@ class SignInView(FormView):
             return self.form_invalid(form)
 
         login(self.request, user_valid)
-        sweetify.success(self.request, title="Usuario Autenticado", text=f"Usuario autenticado con exito bienvenido {user_valid.username}", persistent='Cerrar')
+        sweetify.success(self.request, title="Usuario Autenticado", text=f"Usuario autenticado con exito bienvenido {username}", persistent='Cerrar')
         return HttpResponseRedirect(self.get_success_url(user_valid))
 
 class SignUpView(CreateView):

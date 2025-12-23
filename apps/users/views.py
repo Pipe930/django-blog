@@ -4,7 +4,7 @@ from django.urls import reverse_lazy
 from django.contrib.auth import get_user_model
 from .forms import CreateUserForm, UpdateUserForm
 from apps.roles.models import Role
-from apps.roles.mixin import PermissionValidMixin
+from apps.roles.mixin import PermissionAccessMixin, AdminPanelAccessMixin
 from django.utils import timezone
 from apps.common.functions_passwords import valid_len_password
 import sweetify
@@ -12,7 +12,7 @@ import json
 
 User = get_user_model()
 
-class ListUsersView(PermissionValidMixin, ListView):
+class ListUsersView(AdminPanelAccessMixin, PermissionAccessMixin, ListView):
     model = User
     template_name = "users/list_users.html"
     context_object_name = "list_users"
@@ -28,7 +28,7 @@ class ListUsersView(PermissionValidMixin, ListView):
 
         return queryset
 
-class CreateUserView(PermissionValidMixin, CreateView):
+class CreateUserView(AdminPanelAccessMixin, PermissionAccessMixin, CreateView):
     model = User
     template_name = "users/create_user.html"
     form_class = CreateUserForm
@@ -58,7 +58,7 @@ class CreateUserView(PermissionValidMixin, CreateView):
         sweetify.success(self.request, 'Usuario creado con exito!', persistent='Cerrar')
         return HttpResponseRedirect(self.success_url)
 
-class UpdateUserView(PermissionValidMixin, UpdateView):
+class UpdateUserView(AdminPanelAccessMixin, PermissionAccessMixin, UpdateView):
     model = User
     template_name = "users/update_user.html"
     form_class = UpdateUserForm
@@ -88,7 +88,7 @@ class UpdateUserView(PermissionValidMixin, UpdateView):
         sweetify.success(self.request, 'Usuario actualizado con exito!', persistent='Cerrar')
         return HttpResponseRedirect(self.success_url)
 
-class DeleteUserView(PermissionValidMixin, DeleteView):
+class DeleteUserView(AdminPanelAccessMixin, PermissionAccessMixin, DeleteView):
     model = User
     success_url = reverse_lazy("list_users")
     permission_codename = ("delete_user",)
@@ -99,7 +99,7 @@ class DeleteUserView(PermissionValidMixin, DeleteView):
         sweetify.success(request, 'Usuario eliminado con éxito!', persistent='Cerrar')
         return HttpResponseRedirect(self.success_url)
 
-class BannedUserView(PermissionValidMixin, DeleteView):
+class BannedUserView(PermissionAccessMixin, DeleteView):
     model = User
     success_url = reverse_lazy("list_users")
     permission_codename = ("ban_user",)

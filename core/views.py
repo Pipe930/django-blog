@@ -1,7 +1,7 @@
 from django.views.generic import TemplateView
 from django.contrib.auth import get_user_model
 from apps.posts.models import Post, Comment
-from django.contrib.auth.mixins import LoginRequiredMixin
+from apps.roles.mixin import AdminPanelAccessMixin
 
 User = get_user_model()
 
@@ -11,7 +11,7 @@ class HomeView(TemplateView):
 class AboutView(TemplateView):
     template_name = "pages/about.html"
 
-class DashboardView(LoginRequiredMixin, TemplateView):
+class DashboardView(AdminPanelAccessMixin, TemplateView):
     template_name = "dashboard.html"
 
     def get_context_data(self, **kwargs):

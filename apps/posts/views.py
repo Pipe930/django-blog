@@ -1,7 +1,7 @@
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
 from .models import Post, Reaction, PostViews
 from apps.taxonomy.models import Tag, Category
-from apps.roles.mixin import PermissionValidMixin
+from apps.roles.mixin import PermissionAccessMixin, AdminPanelAccessMixin
 from django.db.models import Model
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404
@@ -19,7 +19,7 @@ def get_all_value_list(model: Model):
 def get_all_reactions(id_user:int, id_post:int):
     return Reaction.objects.filter(user=id_user, post=id_post)
 
-class ListPostsView(PermissionValidMixin, ListView):
+class ListPostsView(AdminPanelAccessMixin, PermissionAccessMixin, ListView):
     model = Post
     template_name = "posts/list_posts.html"
     context_object_name = "list_posts"
@@ -38,7 +38,7 @@ class ListPostsView(PermissionValidMixin, ListView):
 
         return queryset
     
-class CreatePostView(PermissionValidMixin, CreateView):
+class CreatePostView(AdminPanelAccessMixin, PermissionAccessMixin, CreateView):
     model = Post
     form_class = CreatePostForm
     template_name = "posts/create_post.html"
@@ -72,7 +72,7 @@ class CreatePostView(PermissionValidMixin, CreateView):
         return HttpResponseRedirect(self.success_url)
     
 
-class UpdatePostView(PermissionValidMixin, UpdateView):
+class UpdatePostView(AdminPanelAccessMixin, PermissionAccessMixin, UpdateView):
 
     model = Post
     form_class = CreatePostForm
@@ -109,7 +109,7 @@ class UpdatePostView(PermissionValidMixin, UpdateView):
         sweetify.success(self.request, 'Publicación actualizada con exito!', persistent='Cerrar')
         return HttpResponseRedirect(self.success_url)
     
-class DeletePostView(PermissionValidMixin, DeleteView):
+class DeletePostView(AdminPanelAccessMixin, PermissionAccessMixin, DeleteView):
 
     model = Post
     success_url = reverse_lazy("list_posts")

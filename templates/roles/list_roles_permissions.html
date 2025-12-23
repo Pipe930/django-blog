@@ -40,7 +40,7 @@
 						{% endif %}
 					</div>
 					<form method="get" class="mb-4 input-group align-items-center">
-						<input type="search" name="search" class="form-control" placeholder="Buscar..." value="{{ request.GET.search }}">
+						<input type="search" name="search_roles" class="form-control" placeholder="Buscar..." value="{{ request.GET.search_roles }}">
 						<button type="submit" class="btn btn-primary">
 							<i class="fa-solid fa-magnifying-glass"></i>
 						</button>
@@ -96,7 +96,7 @@
 											{% if list_roles.has_previous %}
 											<li class="page-item">
 												<a class="page-link"
-												href="?tab={{ active_tab }}&roles_page={{ list_roles.previous_page_number }}">
+												href="?tab={{ active_tab }}&roles_page={{ list_roles.previous_page_number }}&search_roles={{request.GET.search_roles}}">
 													<i class="fa-solid fa-angle-left"></i>
 												</a>
 											</li>
@@ -116,7 +116,7 @@
 												{% else %}
 													<li class="page-item">
 														<a class="page-link"
-														href="?tab={{ active_tab }}&roles_page={{ num }}">
+														href="?tab={{ active_tab }}&roles_page={{ num }}&search_roles={{request.GET.search_roles}}">
 															{{ num }}
 														</a>
 													</li>
@@ -126,7 +126,7 @@
 											{% if list_roles.has_next %}
 											<li class="page-item">
 												<a class="page-link"
-												href="?tab={{ active_tab }}&roles_page={{ list_roles.next_page_number }}">
+												href="?tab={{ active_tab }}&roles_page={{ list_roles.next_page_number }}&search_roles={{request.GET.search_roles}}">
 													Siguiente
 												</a>
 											</li>
@@ -161,7 +161,7 @@
 						{% endif %}
 					</div>
 					<form method="get" class="mb-4 input-group align-items-center">
-						<input type="search" name="search" class="form-control" placeholder="Buscar..." value="{{ request.GET.search }}">
+						<input type="search" name="search_permissions" class="form-control" placeholder="Buscar..." value="{{ request.GET.search_permissions }}">
 						<button type="submit" class="btn btn-primary">
 							<i class="fa-solid fa-magnifying-glass"></i>
 						</button>
@@ -218,7 +218,7 @@
 											{% if list_permissions.has_previous %}
 											<li class="page-item">
 												<a class="page-link"
-												href="?tab={{ active_tab }}&perms_page={{ list_permissions.previous_page_number }}">
+												href="?tab={{ active_tab }}&perms_page={{ list_permissions.previous_page_number }}&search_permissions={{request.GET.search_permissions}}">
 													<i class="fa-solid fa-angle-left"></i>
 												</a>
 											</li>
@@ -238,7 +238,7 @@
 												{% else %}
 													<li class="page-item">
 														<a class="page-link"
-														href="?tab={{ active_tab }}&perms_page={{ num }}">
+														href="?tab={{ active_tab }}&perms_page={{ num }}&search_permissions={{request.GET.search_permissions}}">
 															{{ num }}
 														</a>
 													</li>
@@ -248,7 +248,7 @@
 											{% if list_permissions.has_next %}
 											<li class="page-item">
 												<a class="page-link"
-												href="?tab={{ active_tab }}&perms_page={{ list_permissions.next_page_number }}">
+												href="?tab={{ active_tab }}&perms_page={{ list_permissions.next_page_number }}&search_permissions={{request.GET.search_permissions}}">
 													<span aria-hidden="true">
 													<i class="fa-solid fa-angle-right"></i>
 													</span>
