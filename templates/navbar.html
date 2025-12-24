@@ -16,7 +16,7 @@
                     <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">Nosotros</a>
                 </li>
             </ul>
-            <div class="container__bottons mx-3 d-flex align-items-center">
+            <div class="container__bottons d-flex align-items-center">
                 {% if request.user.is_authenticated %}
                     <div class="dropdown dropstart">
                         <button class="btn btn-dark px-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">

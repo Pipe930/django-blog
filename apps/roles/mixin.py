@@ -3,10 +3,6 @@ from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
 import sweetify
 
-def is_user_authenticated(user: User):
-    if not user.is_authenticated:
-        return redirect(reverse_lazy("login"))
-
 class PermissionAccessMixin:
     """
     Mixin para validar permisos basados en Roles -> auth.Permission
@@ -59,7 +55,8 @@ class PermissionAccessMixin:
         return any(checks)
 
     def dispatch(self, request, *args, **kwargs):
-        is_user_authenticated(request.user)
+        if not request.user.is_authenticated:
+            return redirect(reverse_lazy("login"))
 
         if self.user_has_permission(request.user):
             return super().dispatch(request, *args, **kwargs)
@@ -74,7 +71,8 @@ class AdminPanelAccessMixin:
     """
 
     def dispatch(self, request, *args, **kwargs):
-        is_user_authenticated(request.user)
+        if not request.user.is_authenticated:
+            return redirect(reverse_lazy("login"))
 
         has_access = request.user.roles.filter(
             permissions__codename="access_adminpanel"

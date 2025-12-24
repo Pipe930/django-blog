@@ -2,7 +2,6 @@ from django.views.generic import ListView, CreateView, UpdateView, DeleteView, D
 from .models import Post, Reaction, PostViews
 from apps.taxonomy.models import Tag, Category
 from apps.roles.mixin import PermissionAccessMixin, AdminPanelAccessMixin
-from django.db.models import Model
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.utils.decorators import method_decorator
@@ -10,14 +9,9 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from .forms import CreatePostForm, CreateCommentForm
 from django.urls import reverse_lazy, reverse
+from .utils import get_all_reactions, get_all_value_list
 import sweetify
 import json
-
-def get_all_value_list(model: Model):
-    return model.objects.all().values_list('name', flat=True)
-
-def get_all_reactions(id_user:int, id_post:int):
-    return Reaction.objects.filter(user=id_user, post=id_post)
 
 class ListPostsView(AdminPanelAccessMixin, PermissionAccessMixin, ListView):
     model = Post

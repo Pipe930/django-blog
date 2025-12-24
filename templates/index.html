@@ -1,110 +1,43 @@
 {% extends 'main.html' %}
+{% load humanize %}
 
 {% block content %}
 
 {% include 'navbar.html' %}
 
-<div id="carouselExampleCaptions" class="carousel slide carousel-fade carousel-dark h-25" data-bs-ride="carousel">
-    <div class="carousel-indicators">
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
-    </div>
-    <div class="carousel-inner">
-        <div class="carousel-item active">
-            <img src="https://picsum.photos/200" class="d-block w-100 img-fluid" alt="...">
-            <div class="carousel-caption d-none d-md-block">
-                <h5>First slide label</h5>
-                <p>Some representative placeholder content for the first slide.</p>
-            </div>
-        </div>
-        <div class="carousel-item">
-            <img src="https://picsum.photos/201" class="d-block w-100" alt="...">
-            <div class="carousel-caption d-none d-md-block">
-                <h5>Second slide label</h5>
-                <p>Some representative placeholder content for the second slide.</p>
-            </div>
-        </div>
-        <div class="carousel-item">
-            <img src="https://picsum.photos/202" class="d-block w-100" alt="...">
-            <div class="carousel-caption d-none d-md-block">
-                <h5>Third slide label</h5>
-                <p>Some representative placeholder content for the third slide.</p>
-            </div>
-        </div>
-    </div>
-    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-    </button>
-</div>
-
 <div class="container mt-4">
 
-    <div class="board-title">/general/ — Conversación General</div>
+    <div class="jumbotron p-3 p-md-5 text-white rounded bg-dark mb-4" style="background-image: url(https://picsum.photos/200);background-blend-mode: overlay;background-size:cover;">
+        <div class="col-md-8 px-0">
+            <h1 class="display-4 font-italic">Titulo</h1>
+            <p class="lead my-3">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quidem quas dolores excepturi. Doloribus earum autem nobis illum dignissimos, similique a odit, asperiores ducimus harum fugit aliquam esse officiis tempore iste.</p>
+            <p class="lead mb-0"><a href="" class="link-light fw-bold">Continuar Leyendo...</a></p>
+        </div>
+    </div>
+
+    <div class="board-title mb-1">/recientes/ — Publicaciones Recientes</div>
 
     <div class="row">
 
-        <!-- LISTA DE POSTS -->
         <div class="col-md-9">
 
-            <!-- POST 1 -->
-            <div class="card mb-3 thread-card p-3">
-                <div class="d-flex">
-                    <img src="https://picsum.photos/200" class="thread-img me-3" alt="">
-                    <div>
-                        <h5 class="fw-bold">¿Qué opinan de este nuevo framework?</h5>
-                        <p class="post-preview text-muted">
-                            Estoy probando un nuevo framework y hasta ahora se ve bastante prometedor, 
-                            pero no he visto mucha documentación. ¿Alguien aquí lo ha usado?
-                        </p>
-                        <div class="text-secondary small">
-                            <i class="bi bi-chat-left-text"></i> 42 respuestas · 
-                            <i class="bi bi-clock"></i> hace 5 minutos
+            {% for post in posts_recent %}
+                <div class="card mb-3 thread-card p-3 flex-wrap">
+                    <div class="d-flex">
+                        <img src="{{post.thumbnail.url}}" class="thread-img me-3 w-25" alt="">
+                        <div>
+                            <h5 class="fw-bold">{{post.title}}</h5>
+                            <p class="post-preview text-muted">
+                                {{post.subtitle}}
+                            </p>
+                            <div class="text-secondary small">
+                                <i class="bi bi-chat-left-text"></i> {{ post.comments_count }} respuestas · 
+                                <i class="bi bi-clock"></i> {{ post.created_at | naturaltime }}
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <!-- POST 2 -->
-            <div class="card mb-3 thread-card p-3">
-                <div class="d-flex">
-                    <img src="https://picsum.photos/201" class="thread-img me-3" alt="">
-                    <div>
-                        <h5 class="fw-bold">Muestren sus setups de escritorio</h5>
-                        <p class="post-preview text-muted">
-                            Quiero ideas para remodelar mi escritorio, compartan fotos del suyo 😁.
-                        </p>
-                        <div class="text-secondary small">
-                            <i class="bi bi-chat-left-text"></i> 133 respuestas · 
-                            <i class="bi bi-clock"></i> hace 20 minutos
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- POST 3 -->
-            <div class="card mb-3 thread-card p-3">
-                <div class="d-flex">
-                    <img src="https://picsum.photos/202" class="thread-img me-3" alt="">
-                    <div>
-                        <h5 class="fw-bold">Ayuda con Python, error extraño</h5>
-                        <p class="post-preview text-muted">
-                            Estoy recibiendo un error que no entiendo, alguien que sepa Python
-                            podría ayudarme a revisarlo?
-                        </p>
-                        <div class="text-secondary small">
-                            <i class="bi bi-chat-left-text"></i> 19 respuestas · 
-                            <i class="bi bi-clock"></i> hace 1 hora
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+            {% endfor %}
         </div>
 
         <!-- SIDEBAR DERECHA -->
@@ -113,10 +46,9 @@
             <div class="card p-3 mb-3">
                 <h6 class="fw-bold">Categorías</h6>
                 <ul class="list-group small">
-                    <li class="list-group-item"><i class="bi bi-controller"></i> Videojuegos</li>
-                    <li class="list-group-item"><i class="bi bi-pc-display"></i> Tecnología</li>
-                    <li class="list-group-item"><i class="bi bi-emoji-smile"></i> Off-topic</li>
-                    <li class="list-group-item"><i class="bi bi-camera"></i> Fotografía</li>
+                    {% for category in categories %}
+                    <li class="list-group-item"><i class="bi bi-controller"></i> {{category.name}}</li>
+                    {% endfor %}
                 </ul>
             </div>
 

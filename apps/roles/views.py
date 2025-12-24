@@ -40,9 +40,11 @@ class RolesPermissionsView(AdminPanelAccessMixin, PermissionAccessMixin, Templat
         else:
             active_tab = "permissions"
 
-        context["active_tab"] = active_tab
-        context["can_view_roles"] = self.can_view_roles
-        context["can_view_permissions"] = self.can_view_permissions
+        context.update({
+            "active_tab": active_tab,
+            "can_view_roles": self.can_view_roles,
+            "can_view_permissions": self.can_view_permissions
+        })
 
         # ---------- ROLES ----------
         if self.can_view_roles:

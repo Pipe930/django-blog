@@ -96,7 +96,7 @@ class SignUpView(CreateView):
         del form.cleaned_data["re_password"]
         new_user = self.model.objects.create_user(**form.cleaned_data)
         role = Role.objects.filter(name="USER")
-        new_user.roles.add(role)
+        new_user.roles.set(role)
         new_user.save()
         sweetify.success(self.request, "Usuario registrado con exito", persistent="Cerrar")
         return HttpResponseRedirect(self.success_url)
