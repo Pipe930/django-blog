@@ -86,7 +86,10 @@ POSTGRESQL = {
         'USER': env("USER_DATABASE"),
         'PASSWORD': env("PASSWORD_DATABASE"),
         'HOST': env("HOST_DATABASE"),
-        'PORT': int(env("PORT_DATABASE"))
+        'PORT': int(env("PORT_DATABASE")),
+        'TEST': {
+            'NAME': env("NAME_TEST_DATABASE"),
+        },
     }
 }
 
@@ -142,8 +145,6 @@ AUTH_USER_MODEL = 'users.User'
 MAX_ATTEMPTS_OTP = 5
 
 LOGIN_URL = '/auth/login'
-LOGIN_REDIRECT_URL = '/'
-LOGOUT_REDIRECT_URL = '/'
 
 CKEDITOR_5_ALLOW_ALL_FILE_TYPES = True
 CKEDITOR_5_MAX_FILE_SIZE = 5
