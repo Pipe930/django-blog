@@ -24,7 +24,11 @@
             {% for post in posts_recent %}
                 <div class="card mb-3 thread-card p-3 flex-wrap">
                     <div class="d-flex">
-                        <img src="{{post.thumbnail.url}}" class="thread-img me-3 w-25" alt="">
+                        {% if post.thumbnail %}
+                        <img src="{{post.thumbnail.url}}" class="thread-img me-3 w-25" alt="{{post.title}}">
+                        {% else %}
+                        <div class="post-thumb placeholder"></div>
+                        {% endif %}
                         <div>
                             <h5 class="fw-bold">{{post.title}}</h5>
                             <p class="post-preview text-muted">

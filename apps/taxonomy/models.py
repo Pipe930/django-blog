@@ -1,5 +1,4 @@
 from django.db import models
-from django.utils.text import slugify
 
 class Category(models.Model):
 
@@ -15,15 +14,7 @@ class Category(models.Model):
     
     def __str__(self):
         return self.name
-    
-    def save(self, *args, **kwargs):
 
-        old = self.__class__.objects.filter(pk=self.pk).first()
-        
-        if not self.slug or old.name != self.name:
-            self.slug = slugify(self.name)
-        return super().save(*args, **kwargs)
-    
 class Tag(models.Model):
 
     id_tag = models.BigAutoField(primary_key=True)
@@ -37,11 +28,3 @@ class Tag(models.Model):
     
     def __str__(self):
         return self.name
-    
-    def save(self, *args, **kwargs):
-
-        old = self.__class__.objects.filter(pk=self.pk).first()
-
-        if not self.slug or old.name != self.name:
-            self.slug = slugify(self.name)
-        return super().save(*args, **kwargs)
