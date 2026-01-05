@@ -1,28 +1,30 @@
 from apps.taxonomy.models import Category, Tag
-from django.utils.text import slugify
-from abc import ABC, abstractmethod
 
+class CategoryFactory:
 
-class CategoryFactory(ABC):
-
-    @abstractmethod
-    def build(name="Default Category", description=""):
-        return Category(name=name, slug=slugify(name), description=description)
+    @classmethod
+    def build(cls, name="Default Category", description=""):
+        return Category(name=name, slug=name, description=description)
     
-    @abstractmethod
-    def create(name="Default Category", description=""):
-        category = CategoryFactory.build(name, description)
+    @classmethod
+    def create(cls, name="Default Category", description=""):
+        category = cls.build(name, description)
         category.save()
         return category
-    
-class TagFactory(ABC):
 
-    @abstractmethod
-    def build(name="Default Tag"):
-        return Tag(name=name, slug=slugify(name))
+    @classmethod
+    def create_bulk(cls, list_categories):
+        categories = [cls.build(cat["name"], cat.get("description", "")) for cat in list_categories]
+        Category.objects.bulk_create(categories)
+
+class TagFactory:
+
+    @classmethod
+    def build(cls, name="Default Tag"):
+        return Tag(name=name, slug=name)
     
-    @abstractmethod
-    def create(name="Default Tag"):
+    @classmethod
+    def create(cls, name="Default Tag"):
         tag = TagFactory.build(name)
         tag.save()
         return tag

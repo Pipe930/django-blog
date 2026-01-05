@@ -1,4 +1,3 @@
-from apps.taxonomy.models import Tag
 from django.test import TestCase
 from django.db.utils import IntegrityError
 from .factories import CategoryFactory, TagFactory
