@@ -37,7 +37,6 @@ class User(AbstractBaseUser, BaseModel, SoftDeleteModel):
     username = models.CharField(max_length=60, unique=True)
     email = models.EmailField(max_length=255, unique=True, null=True, blank=True)
     is_verified = models.BooleanField(default=False)
-    is_anonymous = models.BooleanField(default=False)
     status = models.CharField(max_length=20, choices=StatusUserChoice.choices, default=StatusUserChoice.active)
     banned_until = models.DateTimeField(null=True, blank=True)
     biography = models.TextField(blank=True, null=True)
@@ -45,8 +44,13 @@ class User(AbstractBaseUser, BaseModel, SoftDeleteModel):
     objects = UserManager()
     all_objects = models.Manager()
 
+    def ban(self, days:int = 30) -> None:
+        self.banned_until = timezone.now() + timezone.timedelta(days=days)
+        self.status = self.StatusUserChoice.banned
+        self.save(update_fields=["banned_until", "status"])
+
     @property
-    def is_access_admin(self):
+    def is_access_admin(self) -> bool:
         return self.roles.filter(permissions__codename="access_adminpanel").exists()
 
     class Meta:
@@ -71,7 +75,7 @@ class EmailOTP(models.Model):
         verbose_name = "EmailOTP"
         verbose_name_plural = "EmailOTP"
 
-    def is_expired(self):
+    def is_expired(self) -> bool:
         return timezone.now() > self.created_at + timezone.timedelta(minutes=10)
 
     def check_code(self, raw_code):

@@ -24,7 +24,7 @@ class SignInView(FormView):
     template_name = "auth/sign-in.html"
     success_url = reverse_lazy("home")
 
-    def otp_flow(self, user: User):
+    def _otp_flow(self, user: User):
         code, code_hash = generate_otp()
 
         EmailOTP.objects.create(
@@ -48,7 +48,7 @@ class SignInView(FormView):
 
         return reverse_lazy("verify_otp")
     
-    def success_login(self, user: User):
+    def _success_login(self, user: User):
         login(self.request, user)
 
         sweetify.success(
@@ -67,9 +67,9 @@ class SignInView(FormView):
 
     def get_success_url(self, user: User):
         if user.roles.filter(required_otp=True).exists():
-            return self.otp_flow(user)
+            return self._otp_flow(user)
 
-        return self.success_login(user)
+        return self._success_login(user)
 
     def form_valid(self, form):
         username = form.cleaned_data["username"]

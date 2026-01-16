@@ -5,7 +5,6 @@ from django.contrib.auth import get_user_model
 from .forms import CreateUserForm, UpdateUserForm
 from apps.roles.models import Role
 from apps.roles.mixin import PermissionAccessMixin, AdminPanelAccessMixin
-from django.utils import timezone
 from apps.common.functions_passwords import valid_len_password
 import sweetify
 import json
@@ -107,8 +106,6 @@ class BannedUserView(PermissionAccessMixin, DeleteView):
     def post(self, request):
 
         user = self.get_object()
-        user.status = User.StatusUserChoice.banned
-        user.banned_until = timezone.now() + timezone.timedelta(days=30)
-        user.save()
+        user.ban()
         sweetify.success(request, 'Usuario baneado con éxito!', persistent='Cerrar')
         return HttpResponseRedirect(self.success_url)

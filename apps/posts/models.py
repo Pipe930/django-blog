@@ -3,8 +3,6 @@ from django.contrib.auth import get_user_model
 from django_ckeditor_5.fields import CKEditor5Field
 from apps.taxonomy.models import Category, Tag
 from django.db import models
-from uuid import uuid4
-from django.utils.text import slugify
 from os.path import join
 from datetime import datetime
 
@@ -40,15 +38,32 @@ class Post(BaseModel, SoftDeleteModel):
     
     def __str__(self):
         return self.title
+
+    def sum_views_count(self):
+        self.views_count += 1
+        self.save(update_fields=["views_count"])
     
-    def save(self, *args, **kwargs):
-
-        old = self.__class__.objects.filter(pk=self.pk).first()
-
-        if not self.slug or old.title != self.title:
-            uuid_str = str(uuid4())[:16]
-            self.slug = slugify(f"{self.title}-{uuid_str}")
-        super().save(*args, **kwargs)
+    def sum_likes(self):
+        self.likes += 1
+        self.save(update_fields=["likes"])
+    
+    def rest_likes(self):
+        if self.likes > 0:
+            self.likes -= 1
+            self.save(update_fields=["likes"])
+    
+    def sum_dislikes(self):
+        self.dislikes += 1
+        self.save(update_fields=["dislikes"])
+    
+    def rest_dislikes(self):
+        if self.dislikes > 0:
+            self.dislikes -= 1
+            self.save(update_fields=["dislikes"])
+    
+    def sum_comments_count(self):
+        self.comments_count += 1
+        self.save(update_fields=["comments_count"])
 
 class Reaction(models.Model):
 

@@ -176,8 +176,7 @@ class DetailPostPublicView(DetailView):
             post = self.get_object()
             post_find, created_is = PostViews.objects.get_or_create(user=request.user, post=post)
             if created_is:
-                post.views_count += 1
-                post.save()
+                post.sum_views_count()
             
         return super().get(request, *args, **kwargs)
 
@@ -189,11 +188,10 @@ class DetailPostPublicView(DetailView):
         if form.is_valid():
             comment = form.save(commit=False)
             post = self.get_object()
-            post.comments_count += 1
+            post.sum_comments_count()
             comment.post = post
             comment.user = request.user
             comment.save()
-            post.save()
             sweetify.toast(request, "Tu comentario a sido registrado con exito.", "success")
 
         return HttpResponseRedirect(reverse("post_detail", args=[self.get_object().slug]))
@@ -207,15 +205,13 @@ def like_post_view(request, slug:str):
 
         if reaction_find:
             reaction_find.delete()
-            post.likes -= 1
+            post.rest_likes()
         else:
             Reaction.objects.create(
                 reaction = True,
                 user = request.user,
                 post = post
             )
-            post.likes += 1
-        
-        post.save()
+            post.sum_likes()
 
         return HttpResponseRedirect(reverse("post_detail", args=[slug]))
