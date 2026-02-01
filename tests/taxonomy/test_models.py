@@ -2,14 +2,15 @@ from django.test import TestCase
 from django.db.utils import IntegrityError
 from .factories import CategoryFactory, TagFactory
 
-class CategoryModelTest(TestCase):
+class TestCategoryModel(TestCase):
 
     factory = CategoryFactory
     name_category = "Test"
     description_category = "testdescription"
 
-    def setUp(self):
-        self.category = self.factory.create(self.name_category, self.description_category)
+    @classmethod
+    def setUpTestData(cls):
+        cls.category = cls.factory.create(cls.name_category, cls.description_category)
 
     def test_valid_properties(self):
         self.assertEqual(self.category.name, self.name_category)
@@ -30,13 +31,14 @@ class CategoryModelTest(TestCase):
 
         self.assertEqual(self.category.slug, "new-category")
 
-class TagModelTest(TestCase):
+class TestTagModel(TestCase):
 
     factory = TagFactory
     name_tag = "Tag"
 
-    def setUp(self):
-        self.tag = self.factory.create(self.name_tag)
+    @classmethod
+    def setUpTestData(cls):
+        cls.tag = cls.factory.create(cls.name_tag)
     
     def test_valid_properties(self):
         self.assertEqual(self.tag.name, self.name_tag)
